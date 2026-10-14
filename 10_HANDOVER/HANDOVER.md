@@ -63,7 +63,7 @@ PASS_FAIL_REPORT) · `09_GITHUB/` (GITHUB_PUSH_STATUS, COMMIT_EVIDENCE) · `10_H
 Commit `531cb38930427e92ca3f92eb7d8dd82fa1b977fd` — *"Initial BBCA project setup -
 Apirame"*, 2026-10-14 17:09, pushed (`origin/main` resolves to the same hash).
 
-**The reorganisation above is on disk but not committed.** No hash is claimed for it.
+The reorganisation above is commit **`ad640a7`** — **pushed** (`531cb38..ad640a7  main -> main`), `origin/main` verified at the same hash.
 Commit plan: `09_GITHUB/GITHUB_PUSH_STATUS.md`.
 
 ## 6. Systems touched

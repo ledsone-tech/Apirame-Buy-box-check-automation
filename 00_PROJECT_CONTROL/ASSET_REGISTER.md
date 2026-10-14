@@ -9,7 +9,7 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 | Directory | Files | Bytes | Purpose |
 |---|---|---|---|
 | `(root)` | 2 | 3,967 | Original project documents and repository configuration |
-| `00_PROJECT_CONTROL` | 6 | 23,116 | Project control: start-here, scope, status, asset register |
+| `00_PROJECT_CONTROL` | 6 | 25,106 | Project control: start-here, scope, status, asset register |
 | `01_REQUIREMENT` | 4 | 174,042 | Requirement register, business rules, open questions |
 | `02_DISCOVERY` | 8 | 58,274 | Discovery: data sources, existing assets, duplicate risk, push mapping |
 | `02_REFERENCE` | 1 | 144,417 | Source reference material (requirement sample screen) |
@@ -20,12 +20,12 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 | `06_EVIDENCE/screenshots` | 11 | 4,202,857 | Evidence packs: discovery, validation, live checks, screenshots |
 | `07_AUTOMATION` | 1 | 3,351 | Index into automation/ - the code itself is NOT duplicated here |
 | `08_VALIDATION` | 3 | 8,077 | Test results, validation checklist, pass/fail report |
-| `09_GITHUB` | 2 | 5,016 | Repository, commit and push evidence |
+| `09_GITHUB` | 2 | 7,633 | Repository, commit and push evidence |
 | `09_HANDOVER` | 1 | 183 | Superseded by 10_HANDOVER (kept, empty) |
-| `10_HANDOVER` | 3 | 14,901 | Handover, remaining work, unknown-developer check |
-| `11_DAILY_STATUS` | 1 | 4,273 | Daily status notes |
+| `10_HANDOVER` | 3 | 14,956 | Handover, remaining work, unknown-developer check |
+| `11_DAILY_STATUS` | 1 | 4,442 | Daily status notes |
 | `12_PROMPTS` | 1 | 3,956 | Prompt register |
-| `automation` | 13 | 109,908 | The daily automation engine (config/sources/engine/history/alerts/publisher/api/run) |
+| `automation` | 13 | 110,992 | The daily automation engine (config/sources/engine/history/alerts/publisher/api/run) |
 | `automation/migrations` | 1 | 5,436 | The daily automation engine (config/sources/engine/history/alerts/publisher/api/run) |
 
 ---
@@ -43,7 +43,7 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 
 | File | Bytes |
 |---|---|
-| ASSET_REGISTER.md | 5,655 |
+| ASSET_REGISTER.md | 7,645 |
 | PROJECT_SCOPE.md | 3,084 |
 | PROJECT_STATUS.md | 4,140 |
 | START_HERE.md | 3,702 |
@@ -208,8 +208,8 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 
 | File | Bytes |
 |---|---|
-| COMMIT_EVIDENCE.md | 1,437 |
-| GITHUB_PUSH_STATUS.md | 3,579 |
+| COMMIT_EVIDENCE.md | 3,724 |
+| GITHUB_PUSH_STATUS.md | 3,909 |
 
 ### `09_HANDOVER`
 
@@ -221,7 +221,7 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 
 | File | Bytes |
 |---|---|
-| HANDOVER.md | 6,093 |
+| HANDOVER.md | 6,148 |
 | REMAINING_WORK.md | 3,973 |
 | UNKNOWN_DEVELOPER_CHECK.md | 4,835 |
 
@@ -229,7 +229,7 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 
 | File | Bytes |
 |---|---|
-| 2026-10-14_STATUS.md | 4,273 |
+| 2026-10-14_STATUS.md | 4,442 |
 
 ### `12_PROMPTS`
 
@@ -244,7 +244,7 @@ so it cannot drift from what is on disk. Re-run after adding or removing files.
 | README.md | 9,299 |
 | alerts.py | 8,517 |
 | api.py | 7,181 |
-| config.local.example.json | 175 |
+| config.local.example.json | 1,259 |
 | config.local.json | 175 |
 | config.py | 4,933 |
 | engine.py | 9,293 |
