@@ -1,0 +1,34 @@
+{
+ "built_at": "2026-10-15T12:28:20+05:30",
+ "note": "Operator diagnostics. These are NOT alerts and are not shown in the notification bell - the requirement covers high-priority Buy Box loss only. Kept so the evidence is not lost.",
+ "counts": {
+  "possible_loss": 65,
+  "historical_signal": 108,
+  "recovery": 276,
+  "ongoing_no": 344,
+  "check_error": 0,
+  "last_run_id": "20261015T083210-5b0065"
+ },
+ "source_newest_reading": "2026-10-13",
+ "source_oldest_reading": "2026-10-07",
+ "source_age_days": 2,
+ "source_stale": true,
+ "publication": {
+  "published": false,
+  "attempted_at": "2026-10-15T09:11:11+05:30",
+  "run_id": "20261015T083210-5b0065",
+  "problems": [
+   "database authentication was rejected by the publish database (the stored publish credential is not accepted)"
+  ],
+  "where": "automation/logs/ and 04_DATA/publish_state.json hold the full text"
+ },
+ "alert_funnel": {
+  "rows": 20821,
+  "current_no": 943,
+  "previous_yes": 426,
+  "comparable": 426,
+  "trustworthy": 219,
+  "high_priority": 71,
+  "alerts": 71
+ }
+}

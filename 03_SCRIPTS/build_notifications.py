@@ -1,44 +1,56 @@
-"""Derive the dashboard notification feed from the built dataset.
+"""Derive the dashboard's High-Priority Buy Box Loss alert feed.
 
-Every notification is computed from evidence already present in
-04_DATA/dashboard_rows_v003.json - nothing here is hardcoded, sampled or synthetic.
+THE REQUIREMENT
+---------------
+Buy_Box_Automation_Tharsi (1).docx asks for one thing:
 
-WHAT THE EVIDENCE IS
---------------------
+    "Send an alert when a high-priority ASIN loses the Buy Box."
+
+So this builder emits exactly one kind of notification - `high_priority_loss` - and
+nothing else. v004 also emitted Possible Loss, Historical Signal, Recovery, Data
+Stale, Check Error and Publication Failed; those are NOT alerts under the
+requirement. They are still derived (the evidence is not thrown away) and written to
+04_DATA/notification_diagnostics.json for the operator, but they never reach the
+notification bell.
+
+THE RULE
+--------
+An alert is generated only when ALL of these hold:
+
+    1. the ASIN is high-priority under an APPROVED rule   (automation/alerts.py)
+    2. previous reliable Buy Box status = YES             (prev reading 100%)
+    3. current reliable Buy Box status  = NO              (current reading 0%)
+    4. same seller account      - guaranteed by the row grain
+    5. same marketplace         - guaranteed by the row grain
+    6. evidence is comparable   - both readings dated, previous strictly earlier
+    7. evidence is trustworthy  - current reading no older than EVIDENCE_MAX_AGE_DAYS
+                                  and not flagged as conflicting
+
+Anything else produces no alert: NO->NO is an ongoing state, NO->YES is a recovery,
+a missing previous reading establishes no transition, NOT VERIFIED is not an
+ownership verdict, and a stale or unordered pair is not comparable evidence.
+
+WHAT THE EVIDENCE IS - AND IS NOT
+---------------------------------
 The only ownership source in this project is the Amazon Sales & Traffic report
 (`buy_box_percentage`), read per ASIN x seller account x marketplace. It is a
-HISTORICAL report, not a live listing check. So a transition detected here is a real,
-evidenced change in Amazon's own measurement between two report dates - it is NOT
-proof of ownership at the moment the dashboard is opened. Every notification therefore
-carries its own `as_at` report date and the UI states the basis on each card.
-
-CLASSIFICATION
---------------
-  Confirmed Loss    previous reading 100%  ->  current reading 0%
-                    Both readings exist, both dated, previous strictly earlier.
-                    A verified ownership change in the source report.
-  Possible Loss     previous reading 0<p<100  ->  current 0%
-                    The previous reading was split ownership, which this project
-                    never classifies as YES, so the "was YES" leg is not established.
-  Historical Signal current reading 0% with no comparable previous reading.
-                    A loss state, but no change can be established.
-  Recovery          previous reading <100%  ->  current 100%.
-  Data Stale        the newest reading in scope is older than STALE_AFTER_DAYS.
-  Check Error       rows the engine could not evaluate (from the run record).
-  Publication Failed  the last PH Dashboard publish attempt did not write.
-
-A row whose previous and current readings are both 0 produces NOTHING: it is an
-ongoing state, not an event. That is what keeps the feed from repeating itself daily.
+HISTORICAL report. An alert here is evidence of a change between two report dates;
+it is NOT a live listing check, and this builder never labels it as one. Every alert
+carries its own as-at date and age, and condition 7 refuses evidence that has gone
+stale, so a historical signal on its own can never raise an alert.
 
 PRIORITY
 --------
-The brief asks for high-priority ASIN alerts. `priority_rule_approved` is not set and
-no approved priority ASIN list exists, so NO notification is labelled high-priority.
-The panel says so rather than inventing a ranking.
+`alerts.priority_rule()` is the single definition of high-priority in this project.
+While `priority_rule_approved` is unset it returns no ASINs, so the feed is empty by
+construction and the panel shows "High-priority alert criteria not configured."
+Approving the rule (gate + `priority_asins` in automation/config.local.json) makes
+alerts appear on the next daily rebuild with no change to this script or the HTML.
 
 Reads : 04_DATA/dashboard_rows_v003.json, summary_v003.json, extract_meta.json,
-        04_DATA/publish_state.json (optional), 04_DATA/notification_state.json (optional)
-Writes: 04_DATA/notifications.json, 04_DATA/notification_state.json
+        04_DATA/publish_state.json (optional), notification_state.json (optional)
+Writes: 04_DATA/notifications.json, notification_diagnostics.json,
+        notification_state.json
 """
 import datetime
 import hashlib
@@ -49,21 +61,26 @@ import sys
 
 ROOT = r'C:\Users\LED 222\Buy_Box_Check_Automation_Tharsi'
 D = os.path.join(ROOT, '04_DATA')
+sys.path.insert(0, os.path.join(ROOT, 'automation'))
 
-# A reading older than this many days at build time raises the stale-data warning.
-# 2 days = one full report cycle plus a day of slack; the Amazon report itself lands
-# ~1 day in arrears, so 1 would fire every single day and mean nothing.
+# A current reading older than this many days is not trustworthy as a statement of
+# present ownership, so it cannot raise a loss alert. The Amazon report lands about a
+# day in arrears, so 2 days is the normal freshest state; anything beyond that is the
+# feed lagging, and the requirement is explicit that a stale signal is not an alert.
+EVIDENCE_MAX_AGE_DAYS = 2
+
+# Diagnostics only - the age at which the dashboard's own data-quality text calls the
+# source stale. Kept here so the two thresholds stay visibly related.
 STALE_AFTER_DAYS = 2
 
-SEV = {
-    'confirmed_loss':     ('Confirmed Loss',      'red',     0),
-    'possible_loss':      ('Possible Loss',       'amber',   1),
-    'data_stale':         ('Data Stale',          'amber',   2),
-    'check_error':        ('Check Error',         'amber',   3),
-    'publication_failed': ('Publication Failed',  'amber',   4),
-    'historical_signal':  ('Historical Signal',   'neutral', 5),
-    'recovery':           ('Recovery',            'green',   6),
-}
+ALERT_TYPE = 'high_priority_loss'
+ALERT_LABEL = 'High-Priority Buy Box Loss'
+PANEL_TITLE = 'High-Priority Buy Box Loss Alerts'
+NOT_CONFIGURED_NOTE = 'High-priority alert criteria not configured.'
+# The rule is approved but its ASIN list has not been staged from the approved source.
+# A different sentence from the one above on purpose: this is a data gap, not a
+# missing decision, and the operator needs to know which.
+NOT_STAGED_NOTE = ('High-priority ASIN list not yet loaded from the approved source.')
 
 
 def load(name, default=None):
@@ -78,23 +95,24 @@ def load(name, default=None):
 
 
 def nid(*parts):
-    """Stable id for one event. Re-deriving the same event yields the same id, so a
-    notification the user has already read never comes back as unread."""
+    """Stable id for one loss transition. Re-deriving the same event tomorrow yields
+    the same id, so an alert the user has already read never returns as unread and the
+    same transition is never notified twice."""
     return hashlib.md5('|'.join('' if p is None else str(p)
                                 for p in parts).encode('utf-8')).hexdigest()[:16]
 
 
 def as_date(s):
     try:
-        return datetime.date(*map(int, s.split('-')))
+        return datetime.date(*map(int, str(s).split('-')))
     except Exception:
         return None
 
 
-# The publish blocker is reported to the operator verbatim in the run log, but this
-# dashboard is published to a business user, so the server address and database role
-# are stripped out of the on-screen text. The full string stays in publish_state.json
-# and automation/logs/. Passwords never appear in either.
+# Diagnostics may quote the publish blocker verbatim. Server address and database role
+# are stripped before the text is stored anywhere that could be rendered; the full
+# string stays in automation/logs/ and 04_DATA/publish_state.json. Passwords appear in
+# neither.
 _DSN = re.compile(r'\b[\w.-]+@[\d.]+:\d+/[\w.-]+')
 _HOST = re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?')
 
@@ -109,198 +127,262 @@ def redact(s: str) -> str:
     return s[:240]
 
 
+# ---------------------------------------------------------------------------
+# the rule itself - pure, so tests can drive it with synthetic rows
+# ---------------------------------------------------------------------------
+def qualifies(row, priority_asins, build_date, max_age_days=EVIDENCE_MAX_AGE_DAYS):
+    """Evaluate one dataset row against the seven conditions.
+
+    Returns (ok, why_not, facts). `why_not` lists every failed condition, which is
+    what the funnel counts and what the tests assert against.
+    """
+    why = []
+    cur, prev = row.get('bb_pct'), row.get('prev_pct')
+    cur_d, prev_d = as_date(row.get('last_checked')), as_date(row.get('prev_date'))
+    age = (build_date - cur_d).days if cur_d else None
+
+    if row.get('status') != 'NO' or cur != 0:
+        why.append('current status is %s, not a reliable NO' % (row.get('status'),))
+    if prev is None or not prev_d:
+        why.append('no previous reading - no transition can be established')
+    elif prev != 100:
+        why.append('previous reading was %s%%, not a reliable YES' % (prev,))
+    if not (cur_d and prev_d):
+        why.append('a reading is undated - evidence is not comparable')
+    elif prev_d >= cur_d:
+        why.append('readings are not in date order - evidence is not comparable')
+    if age is None:
+        why.append('current reading is undated')
+    elif age < 0:
+        why.append('current reading is dated in the future')
+    elif age > max_age_days:
+        why.append('current reading is %d days old (limit %d) - stale evidence is '
+                   'not a confirmed loss' % (age, max_age_days))
+    if row.get('conflict'):
+        why.append('sources conflict on this row')
+    if not (row.get('account') and row.get('marketplace')):
+        why.append('seller account or marketplace missing - the pair is not comparable')
+    if row.get('asin') not in priority_asins:
+        why.append('ASIN is not high-priority under an approved rule')
+
+    return (not why), why, {'age_days': age}
+
+
+def build_alerts(rows, priority_asins, build_date, max_age_days=EVIDENCE_MAX_AGE_DAYS):
+    """Alerts + a funnel showing how many rows each condition removed."""
+    alerts = []
+    f = {'rows': len(rows), 'current_no': 0, 'previous_yes': 0, 'comparable': 0,
+         'trustworthy': 0, 'high_priority': 0, 'alerts': 0}
+
+    for r in rows:
+        cur, prev = r.get('bb_pct'), r.get('prev_pct')
+        cur_d, prev_d = as_date(r.get('last_checked')), as_date(r.get('prev_date'))
+        if not (r.get('status') == 'NO' and cur == 0):
+            continue
+        f['current_no'] += 1
+        if prev != 100:
+            continue
+        f['previous_yes'] += 1
+        if not (cur_d and prev_d and prev_d < cur_d):
+            continue
+        f['comparable'] += 1
+        age = (build_date - cur_d).days
+        if age < 0 or age > max_age_days or r.get('conflict'):
+            continue
+        # the pair must belong to one seller account on one marketplace
+        if not (r.get('account') and r.get('marketplace')):
+            continue
+        f['trustworthy'] += 1
+        if r.get('asin') not in priority_asins:
+            continue
+        f['high_priority'] += 1
+
+        ok, why, _ = qualifies(r, priority_asins, build_date, max_age_days)
+        assert ok, 'funnel and rule disagree on %s: %s' % (r.get('asin'), why)
+        alerts.append({
+            'id': nid(ALERT_TYPE, r['asin'], r['account'], r['marketplace'],
+                      r.get('prev_date'), r.get('last_checked')),
+            'type': ALERT_TYPE, 'label': ALERT_LABEL, 'colour': 'red',
+            'priority': 'High',
+            'asin': r['asin'], 'sku': r.get('sku') or r.get('mapped_sku') or '',
+            'account': r['account'], 'marketplace': r['marketplace'],
+            'prev_status': 'YES', 'prev_pct': prev, 'prev_date': r.get('prev_date'),
+            'curr_status': 'NO', 'curr_pct': cur, 'as_at': r.get('last_checked'),
+            'age_days': age,
+            'reason': r.get('official_reason') or 'Unknown',
+            'listing_status': r.get('listing_status'),
+        })
+
+    f['alerts'] = len(alerts)
+    return alerts, f
+
+
+# ---------------------------------------------------------------------------
+# diagnostics - derived and kept, never shown as alerts
+# ---------------------------------------------------------------------------
+def diagnostics(rows, build_date):
+    """Everything v004 used to put in the bell. Written to its own file so the
+    evidence survives, with no path from here into the notification feed."""
+    d = {'built_at': None, 'note': ('Operator diagnostics. These are NOT alerts and '
+                                    'are not shown in the notification bell - the '
+                                    'requirement covers high-priority Buy Box loss '
+                                    'only. Kept so the evidence is not lost.'),
+         'counts': {}}
+    possible = historical = recovery = ongoing = 0
+    for r in rows:
+        cur, prev = r.get('bb_pct'), r.get('prev_pct')
+        cd, pd = as_date(r.get('last_checked')), as_date(r.get('prev_date'))
+        ordered = bool(cd and pd and pd < cd)
+        if cur == 0 and prev is not None and ordered:
+            if prev == 100:
+                pass                       # the alert case, counted in the funnel
+            elif prev > 0:
+                possible += 1
+            else:
+                ongoing += 1
+        elif cur == 0 and (prev is None or not ordered):
+            historical += 1
+        elif cur == 100 and prev is not None and prev < 100 and ordered:
+            recovery += 1
+
+    dates = [x for x in (as_date(r.get('last_checked')) for r in rows) if x]
+    newest, oldest = (max(dates), min(dates)) if dates else (None, None)
+    d['source_newest_reading'] = newest.isoformat() if newest else None
+    d['source_oldest_reading'] = oldest.isoformat() if oldest else None
+    d['source_age_days'] = (build_date - newest).days if newest else None
+    d['source_stale'] = bool(newest and (build_date - newest).days >= STALE_AFTER_DAYS)
+
+    errs, run_id = 0, None
+    try:
+        from history import History                                   # noqa: E402
+        h = History()
+        last = h.last_successful_run() or {}
+        errs, run_id = int(last.get('check_error') or 0), last.get('run_id')
+        h.close()
+    except Exception as e:
+        d['history_error'] = '%s: %s' % (type(e).__name__, e)
+
+    pub = load('publish_state') or {}
+    d['publication'] = {
+        'published': bool(pub.get('published')),
+        'attempted_at': pub.get('attempted_at'),
+        'run_id': pub.get('run_id'),
+        'problems': [redact(p) for p in (pub.get('problems') or [])],
+        'where': 'automation/logs/ and 04_DATA/publish_state.json hold the full text',
+    }
+    d['counts'] = {'possible_loss': possible, 'historical_signal': historical,
+                   'recovery': recovery, 'ongoing_no': ongoing,
+                   'check_error': errs, 'last_run_id': run_id}
+    return d
+
+
 def main():
     rows = load('dashboard_rows_v003')
     if rows is None:
         print('FATAL: 04_DATA/dashboard_rows_v003.json is missing', file=sys.stderr)
         return 1
-    summary = load('summary_v003', {}) or {}
     meta = load('extract_meta', {}) or {}
     build_date = datetime.date.today()
 
-    notes = []
-    skipped_unordered = 0
-
-    # ---------------- per-ASIN ownership events ----------------
-    for r in rows:
-        cur, prev = r.get('bb_pct'), r.get('prev_pct')
-        cur_d, prev_d = r.get('last_checked'), r.get('prev_date')
-        kind = None
-
-        if cur == 0 and prev is not None and cur_d and prev_d:
-            # Comparable evidence requires a real chronological sequence. Without it
-            # we cannot say which reading came first, so no change is asserted.
-            cd, pd = as_date(cur_d), as_date(prev_d)
-            if not (cd and pd and pd < cd):
-                skipped_unordered += 1
-                kind = 'historical_signal'
-            elif prev == 100:
-                kind = 'confirmed_loss'
-            elif prev > 0:
-                kind = 'possible_loss'
-            else:
-                kind = None                      # 0 -> 0 : ongoing state, not an event
-        elif cur == 0 and prev is None:
-            kind = 'historical_signal'
-        elif cur == 100 and prev is not None and prev < 100 and cur_d and prev_d:
-            cd, pd = as_date(cur_d), as_date(prev_d)
-            kind = 'recovery' if (cd and pd and pd < cd) else None
-
-        if not kind:
-            continue
-
-        label, colour, rank = SEV[kind]
-        age = (build_date - as_date(cur_d)).days if as_date(cur_d) else None
-        notes.append({
-            'id': nid(kind, r['asin'], r['account'], r['marketplace'], prev_d, cur_d),
-            'type': kind, 'label': label, 'colour': colour, 'rank': rank,
-            'scope': 'asin',
-            'asin': r['asin'], 'sku': r.get('sku') or '',
-            'account': r['account'], 'marketplace': r['marketplace'],
-            'prev_status': None if prev is None else ('YES' if prev == 100
-                                                      else 'NO' if prev == 0 else 'PARTIAL'),
-            'prev_pct': prev, 'prev_date': prev_d,
-            'curr_status': r.get('status'), 'curr_pct': cur, 'as_at': cur_d,
-            'age_days': age,
-            'official_reason': r.get('official_reason') or 'Unknown',
-            'possible_reason': r.get('possible_reason') or [],
-            'signals': r.get('signals') or [],
-            'listing_status': r.get('listing_status'),
-        })
-
-    # ---------------- stale source data ----------------
-    dates = [as_date(r['last_checked']) for r in rows if r.get('last_checked')]
-    dates = [d for d in dates if d]
-    newest = max(dates) if dates else None
-    oldest = min(dates) if dates else None
-    if newest:
-        age = (build_date - newest).days
-        if age >= STALE_AFTER_DAYS:
-            notes.append({
-                'id': nid('data_stale', newest.isoformat(), build_date.isoformat()),
-                'type': 'data_stale', 'label': 'Data Stale', 'colour': 'amber', 'rank': 2,
-                'scope': 'system',
-                'headline': 'Buy Box source data is %d days old' % age,
-                'detail': ('The newest Buy Box reading anywhere in scope is %s, %d days '
-                           'before this build (%s). The oldest reading still in scope is '
-                           '%s. Every row shows its own as-at date; none of them is '
-                           'current ownership.'
-                           % (newest.isoformat(), age, build_date.isoformat(),
-                              oldest.isoformat() if oldest else 'unknown')),
-                'as_at': newest.isoformat(), 'age_days': age,
-            })
-
-    # ---------------- processing errors from the run record ----------------
-    errs = 0
+    # the project's single definition of high-priority
     try:
-        sys.path.insert(0, os.path.join(ROOT, 'automation'))
-        from history import History                       # noqa: E402
-        h = History()
-        last = h.last_successful_run() or {}
-        errs = int(last.get('check_error') or 0)
-        if errs:
-            notes.append({
-                'id': nid('check_error', last.get('run_id'), errs),
-                'type': 'check_error', 'label': 'Check Error', 'colour': 'amber', 'rank': 3,
-                'scope': 'system',
-                'headline': '%d record(s) could not be evaluated' % errs,
-                'detail': ('Run %s finished with %d check error(s). Those records carry no '
-                           'ownership verdict and are excluded from the Won/Lost counts.'
-                           % (last.get('run_id'), errs)),
-                'as_at': (last.get('finished_at') or '')[:10], 'age_days': None,
-            })
-        h.close()
+        from alerts import priority_rule                              # noqa: E402
+        approved, why, priority_asins = priority_rule()
     except Exception as e:
-        print('  note: run history unavailable for check-error notice (%s: %s)'
-              % (type(e).__name__, e))
+        approved, why, priority_asins = False, (
+            'priority rule unavailable (%s: %s) - treated as NOT approved'
+            % (type(e).__name__, e)), set()
 
-    # ---------------- last PH Dashboard publish outcome ----------------
-    # Written by automation/publisher.py on every attempt. The dashboard is built
-    # BEFORE it is published, so this always describes the PREVIOUS attempt - the card
-    # says so and carries that attempt's own timestamp.
-    pub = load('publish_state')
-    if pub and not pub.get('published'):
-        probs = [redact(p) for p in (pub.get('problems') or [])] or ['none recorded']
-        notes.append({
-            'id': nid('publication_failed', pub.get('attempted_at'), pub.get('run_id')),
-            'type': 'publication_failed', 'label': 'Publication Failed',
-            'colour': 'amber', 'rank': 4, 'scope': 'system',
-            'headline': 'The last PH Dashboard publish did not write',
-            'detail': ('The attempt at %s (run %s) wrote 0 rows to the PH Dashboard. '
-                       'Reported blocker: %s. This describes the previous run - the '
-                       'dashboard is always built before it is published, so this card '
-                       'reports the last attempt, not this one.'
-                       % ((pub.get('attempted_at') or '')[:16].replace('T', ' '),
-                          pub.get('run_id'), '; '.join(probs))),
-            'as_at': (pub.get('attempted_at') or '')[:10], 'age_days': None,
-        })
+    alerts, funnel = build_alerts(rows, priority_asins, build_date)
 
     # ---------------- first-seen tracking (duplicate prevention) ----------------
     state = load('notification_state', {}) or {}
     seen = state.get('first_seen', {})
     now_iso = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
-    live_ids = set()
-    for n in notes:
-        live_ids.add(n['id'])
-        if n['id'] not in seen:
-            seen[n['id']] = now_iso
+    live = set()
+    for n in alerts:
+        live.add(n['id'])
+        seen.setdefault(n['id'], now_iso)
         n['first_seen'] = seen[n['id']]
-        n['is_new'] = seen[n['id']][:10] == datetime.date.today().isoformat()
-    # drop ids that no longer correspond to a live event so the file cannot grow forever
-    seen = {k: v for k, v in seen.items() if k in live_ids}
+        n['is_new'] = seen[n['id']][:10] == build_date.isoformat()
+    seen = {k: v for k, v in seen.items() if k in live}
 
-    notes.sort(key=lambda n: (n['rank'],
-                              -(n.get('age_days') if n.get('age_days') is not None else 0),
-                              n.get('asin') or ''))
-
-    counts = {}
-    for n in notes:
-        counts[n['type']] = counts.get(n['type'], 0) + 1
+    alerts.sort(key=lambda n: (-(n['age_days'] or 0), n['asin']))
 
     out = {
         'built_at': now_iso,
         'build_date': build_date.isoformat(),
+        'title': PANEL_TITLE,
+        'type': ALERT_TYPE,
         'source': 'amz_sales_and_traffic_by_asin.buy_box_percentage (historical report)',
-        'source_newest_reading': newest.isoformat() if newest else None,
-        'source_oldest_reading': oldest.isoformat() if oldest else None,
         'max_report_date': meta.get('max_report_date'),
-        'stale_after_days': STALE_AFTER_DAYS,
-        'priority_rule_approved': False,
-        'priority_note': ('No approved high-priority ASIN rule exists, so no notification '
-                          'is labelled high-priority. Candidate source '
-                          'analytics_asinsegmentasin.priority is proposed but NOT approved.'),
-        'evidence_note': ('Every ownership notification comes from the Amazon Sales & '
-                          'Traffic report, which is historical. A notification is evidence '
-                          'of a change between two report dates, not a live listing check.'),
-        'counts': counts,
-        'total': len(notes),
-        'notifications': notes,
+        'evidence_max_age_days': EVIDENCE_MAX_AGE_DAYS,
+        'evidence_note': ('Ownership comes from the Amazon Sales & Traffic report, '
+                          'which is historical. An alert is evidence of a change '
+                          'between two report dates, not a live listing check.'),
+        'rule': ('An alert requires an approved high-priority ASIN, a previous '
+                 'reliable reading of YES, a current reliable reading of NO on the '
+                 'same seller account and marketplace, both readings dated and in '
+                 'order, and the current reading no more than %d days old.'
+                 % EVIDENCE_MAX_AGE_DAYS),
+        'priority_rule_approved': approved,
+        'priority_rule': rule_config(),
+        'priority_source': rule_config().get('source'),
+        'priority_detail': why,
+        'priority_note': ('' if approved else
+                          NOT_STAGED_NOTE if rule_is_approved() else NOT_CONFIGURED_NOTE),
+        'priority_asin_count': len(priority_asins),
+        'funnel': funnel,
+        'counts': {ALERT_TYPE: len(alerts)},
+        'total': len(alerts),
+        'notifications': alerts,
     }
     with open(os.path.join(D, 'notifications.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, separators=(',', ':'))
     with open(os.path.join(D, 'notification_state.json'), 'w', encoding='utf-8') as f:
         json.dump({'first_seen': seen, 'updated_at': now_iso}, f, indent=1)
 
-    # ---- invariants: the feed must reconcile with the dataset it came from ----
-    n_no = sum(1 for r in rows if r.get('status') == 'NO')
-    loss_like = (counts.get('confirmed_loss', 0) + counts.get('possible_loss', 0)
-                 + counts.get('historical_signal', 0))
-    ongoing = sum(1 for r in rows if r.get('bb_pct') == 0 and r.get('prev_pct') == 0)
-    assert loss_like + ongoing == n_no, \
-        'loss notifications (%d) + ongoing (%d) != verified NO rows (%d)' % (
-            loss_like, ongoing, n_no)
-    assert len({n['id'] for n in notes}) == len(notes), 'duplicate notification ids'
-    for n in notes:
-        if n['type'] == 'confirmed_loss':
-            assert n['prev_pct'] == 100 and n['curr_pct'] == 0, 'bad confirmed_loss'
+    diag = diagnostics(rows, build_date)
+    diag['built_at'] = now_iso
+    diag['alert_funnel'] = funnel
+    with open(os.path.join(D, 'notification_diagnostics.json'), 'w', encoding='utf-8') as f:
+        json.dump(diag, f, indent=1)
 
-    for k in sorted(counts):
-        print('%-22s %s' % (k, counts[k]))
-    print('%-22s %s' % ('TOTAL', len(notes)))
-    print('%-22s %s' % ('ongoing NO (no event)', ongoing))
-    print('%-22s %s' % ('unordered dates', skipped_unordered))
-    print('written -> notifications.json')
+    # ---- invariants ----
+    assert len({n['id'] for n in alerts}) == len(alerts), 'duplicate alert ids'
+    for n in alerts:
+        assert n['prev_pct'] == 100 and n['curr_pct'] == 0 and n['priority'] == 'High'
+        assert n['age_days'] <= EVIDENCE_MAX_AGE_DAYS
+    assert approved or not alerts, 'alerts produced without an approved priority rule'
+    assert funnel['alerts'] == len(alerts)
+
+    for k in ('rows', 'current_no', 'previous_yes', 'comparable', 'trustworthy',
+              'high_priority', 'alerts'):
+        print('%-16s %s' % (k, funnel[k]))
+    print('priority rule approved:', approved)
+    if not approved:
+        print(' ', NOT_CONFIGURED_NOTE, '-', why)
+    print('written -> notifications.json, notification_diagnostics.json')
     return 0
+
+
+def rule_config() -> dict:
+    """The approved rule as configured - source and values, never ASINs."""
+    try:
+        import config
+        return dict(config.load_overrides().get('priority_rule') or {})
+    except Exception:
+        return {}
+
+
+def rule_is_approved() -> bool:
+    """Has the business rule been approved, regardless of whether its ASIN list has
+    been staged? This is what separates "no decision" from "no data"."""
+    try:
+        import config
+        return bool(config.gate('priority_rule_approved'))
+    except Exception:
+        return False
 
 
 if __name__ == '__main__':

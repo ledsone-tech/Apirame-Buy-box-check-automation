@@ -1,7 +1,15 @@
 # PROJECT STATUS — BBOX
 
-**As at:** 2026-10-14 · **Developer:** Apirame · **Assigned user:** Tharsika(jaffna)
+**As at:** 2026-10-15 · **Developer:** Apirame · **Assigned user:** Tharsika(jaffna)
 **Overall: AMBER** — the build is complete and tested; activation is blocked on decisions, not code.
+
+**2026-10-15 update.** The daily schedule is live (`BBOX_Daily_Buy_Box_Check`, 08:00
+Asia/Colombo, last run rc=0). Dashboard **v005** replaces v004: the notification bell
+carries High-Priority Buy Box Loss alerts **only** (BR-12/BR-13), with 96/96 tests.
+**BR-10 was approved** (`priority IN ('Scale','Fix Now')`) and its 1,730-ASIN list
+staged and checksum-verified, so the bell now shows **71 real alerts**. Every one reads
+Reason `Unknown` until BR-07 is defined. PH Dashboard publication remains **BLOCKED** on
+the publish credential. Full detail: `11_DAILY_STATUS/2026-10-15_STATUS.md`.
 
 ---
 
@@ -16,6 +24,10 @@
 | UK VPN fidelity comparison (7/7 MATCH) | `06_EVIDENCE/uk_vpn_comparison.md` | 2026-10-14 |
 | Ten-ASIN live verification (10/10, 0 blocks) | `06_EVIDENCE/phase4_5_ten_asin_verification.md` | 2026-10-14 |
 | Dashboard v003 | `08_VALIDATION/TEST_RESULTS.md` — **86/86** | 2026-10-14 |
+| **Dashboard v005** — bell carries high-priority Buy Box loss only | `04_DATA/test_results_v005.json` — **96/96**; md5 `4115861c16c1fcbf599bc4729c350918` | 2026-10-15 |
+| **BR-10 priority rule approved** (`Scale` / `Fix Now`), 1,730 ASINs staged and checksum-verified | `automation/config.local.json`, `04_DATA/priority_asins.json`, `03_SCRIPTS/stage_priority_asins.py` | 2026-10-15 |
+| **71 high-priority Buy Box loss alerts live in the bell** | funnel 943 → 426 → 426 → 219 → 71; `04_DATA/notifications.json` | 2026-10-15 |
+| Daily schedule registered and running | task `BBOX_Daily_Buy_Box_Check`, last run 2026-10-15 08:32:02 rc=0 | 2026-10-15 |
 | Automation engine (3 modes, reliability controls) | `08_VALIDATION/TEST_RESULTS.md` — **69/69** | 2026-10-14 |
 | Full daily run, real data | run `20261014T155355-09c0f9`, 20,821/20,821, 0 errors | 2026-10-14 |
 | Publisher adapter (dry run) | `06_EVIDENCE/publication/` | 2026-10-14 |

@@ -223,14 +223,16 @@ def main() -> int:
                 f"({rb['bytes']:,} bytes, {rb['records']:,} records, md5 {rb['md5'][:12]})"
                 + ('' if rb['fresh_source'] else '  [source date unchanged since last build]'))
             nt = rb.get('notif') or {}
-            log(f"notifications: {nt.get('total', 0)} in the bell - "
-                f"confirmed_loss={nt.get('confirmed_loss', 0)} "
-                f"possible_loss={nt.get('possible_loss', 0)} "
-                f"historical={nt.get('historical_signal', 0)} "
-                f"recovery={nt.get('recovery', 0)} "
-                f"stale={nt.get('data_stale', 0)} "
-                f"check_error={nt.get('check_error', 0)} "
-                f"publication_failed={nt.get('publication_failed', 0)}")
+            fn = nt.get('funnel') or {}
+            log(f"notifications: {nt.get('total', 0)} high-priority Buy Box loss "
+                f"alert(s) in the bell "
+                f"[rows={fn.get('rows', 0)} -> current NO={fn.get('current_no', 0)} "
+                f"-> previous YES={fn.get('previous_yes', 0)} "
+                f"-> comparable={fn.get('comparable', 0)} "
+                f"-> trustworthy={fn.get('trustworthy', 0)} "
+                f"-> high priority={fn.get('high_priority', 0)}]")
+            if not nt.get('priority_rule_approved'):
+                log(f"  priority rule NOT approved - {nt.get('priority_detail')}")
         except rebuild_mod.RebuildFailed as e:
             log(f'REBUILD FAILED: {e}')
             log('Not publishing - the previous dashboard is left untouched.')
