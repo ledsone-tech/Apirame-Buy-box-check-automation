@@ -11,6 +11,9 @@ import json, os, datetime
 
 D = r'C:\Users\LED 222\Buy_Box_Check_Automation_Tharsi\04_DATA'
 OUT = r'C:\Users\LED 222\Buy_Box_Check_Automation_Tharsi\05_OUTPUT\2026-10-14_tharsi_buy_box_monitor_v003.html'
+# The daily automation sets $BBOX_HTML_OUT so each run writes its own dated file and
+# never overwrites a previous day's dashboard.
+OUT = os.environ.get('BBOX_HTML_OUT') or OUT
 
 load = lambda n: json.load(open(os.path.join(D, n + '.json'), encoding='utf-8'))
 rows, summary, hist = load('dashboard_rows_v003'), load('summary_v003'), load('bb_history_daily')

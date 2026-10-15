@@ -1,0 +1,303 @@
+{
+ "html": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v004.html",
+ "ran_at": "2026-10-15T09:15:02+05:30",
+ "passed": 59,
+ "failed": 0,
+ "results": [
+  {
+   "test": "1  bell markup present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "2  panel markup present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "3  alert summary strip present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "4  feed embedded in the HTML",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "5  no external asset reference",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "6  no credential leaked into output",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "7  re-derived confirmed_loss == feed",
+   "status": "PASS",
+   "detail": "expected 426, feed 426"
+  },
+  {
+   "test": "7  re-derived possible_loss == feed",
+   "status": "PASS",
+   "detail": "expected 65, feed 65"
+  },
+  {
+   "test": "7  re-derived historical_signal == feed",
+   "status": "PASS",
+   "detail": "expected 108, feed 108"
+  },
+  {
+   "test": "7  re-derived recovery == feed",
+   "status": "PASS",
+   "detail": "expected 276, feed 276"
+  },
+  {
+   "test": "8  verified YES->NO classification",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "9  historical signals assert no transition",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "10 ongoing losses raise no notification",
+   "status": "PASS",
+   "detail": "599 loss + 344 ongoing == 943 NO"
+  },
+  {
+   "test": "11 duplicate prevention: ids unique",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "12 first-seen state covers every live id",
+   "status": "PASS",
+   "detail": "877 feed / 877 state"
+  },
+  {
+   "test": "13 stale warning matches the real newest reading",
+   "status": "PASS",
+   "detail": "newest 2026-10-13, 2 days old"
+  },
+  {
+   "test": "14 no ASIN is labelled high-priority",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "15 every ownership notification carries an as-at date",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "16 evidence basis stated as historical, not live",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "17 no synthetic record in the feed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 no JS error on load",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "19 bell icon renders",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20 unread count is the true total",
+   "status": "PASS",
+   "detail": "badge '877', feed total 877"
+  },
+  {
+   "test": "21 badge is red when a red alert is unread",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "22 panel starts closed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "23 panel opens on bell click",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "24 panel paginates instead of dumping every item",
+   "status": "PASS",
+   "detail": "40 items shown"
+  },
+  {
+   "test": "25 \"showing x of y\" reports real totals",
+   "status": "PASS",
+   "detail": "Showing 40 of 877"
+  },
+  {
+   "test": "26 panel closes",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "27 one chip per populated type + All",
+   "status": "PASS",
+   "detail": "7 chips"
+  },
+  {
+   "test": "28 type filter shows only that type",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "29 switching filter re-renders",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "30 mark-as-read drops the unread count",
+   "status": "PASS",
+   "detail": "badge now 876"
+  },
+  {
+   "test": "31 read item is styled read",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "32 unread-only hides read items",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "33 mark all as read zeroes the badge",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "34 \"no new alerts\" wording when nothing is unread",
+   "status": "PASS",
+   "detail": "No notifications match this filter."
+  },
+  {
+   "test": "35 read state persists across reload (localStorage)",
+   "status": "PASS",
+   "detail": "badge class 'zero'"
+  },
+  {
+   "test": "36 click navigates to the ASIN",
+   "status": "PASS",
+   "detail": "search box = 'B0851CC3LS', expected 'B0851CC3LS'"
+  },
+  {
+   "test": "37 detail drawer opens on the right row",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "38 table is filtered to that ASIN",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "39 empty state reads \"No new Buy Box alerts.\"",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "40 badge hidden when the feed is empty",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "41 summary cards still populate",
+   "status": "PASS",
+   "detail": "20,821"
+  },
+  {
+   "test": "42 results table still renders 50 rows",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "43 existing search filter still works",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "44 existing row drawer still opens",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "45 reasons panel still renders",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "46 daily history still renders",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "47 bell visible at phone width",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "48 panel is full width on mobile",
+   "status": "PASS",
+   "detail": "panel 390px"
+  },
+  {
+   "test": "49 no horizontal page overflow",
+   "status": "PASS",
+   "detail": "390"
+  },
+  {
+   "test": "50 dashboard renders inside an iframe",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "51 bell + panel work inside an iframe",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "52 storage fallback does not break the panel inside an iframe",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v004_01_header_bell.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v004_02_panel_open.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v004_03_filter_confirmed.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v004_04_mobile_panel.png",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

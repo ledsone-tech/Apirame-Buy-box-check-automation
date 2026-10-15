@@ -1,12 +1,12 @@
 {
  "total": 20821,
- "yes": 6789,
- "no": 915,
- "not_verified": 13117,
+ "yes": 6777,
+ "no": 943,
+ "not_verified": 13101,
  "official_reason_unknown": 20821,
- "px_available": 428,
- "max_stale_days": 8,
- "latest_checked": "2026-10-12",
+ "px_available": 430,
+ "max_stale_days": 7,
+ "latest_checked": "2026-10-13",
  "source_max_date": "2026-10-12",
  "source_latest_complete_date": "2026-10-11",
  "token_status": "VERIFIED",
@@ -14,5 +14,5 @@
   "A1BXMEJKH8MYIL": "LEDSone",
   "A3UNAW6KG6QUOJ": "DCVoltage"
  },
- "built_at": "2026-10-14T15:22:46+05:30"
+ "built_at": "2026-10-15T09:14:28+05:30"
 }

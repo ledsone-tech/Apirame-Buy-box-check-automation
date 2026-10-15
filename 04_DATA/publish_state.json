@@ -1,0 +1,10 @@
+{
+ "run_id": "20261015T083210-5b0065",
+ "attempted_at": "2026-10-15T09:11:11+05:30",
+ "dry_run": true,
+ "published": 0,
+ "destination": "tech_team_outputs.ph_task (order_management_copy)",
+ "problems": [
+  "cannot connect to postgres@178.18.248.100:5435/order_management_copy: connection failed: connection to server at \"178.18.248.100\", port 5435 failed: FATAL:  password authentication failed fo"
+ ]
+}

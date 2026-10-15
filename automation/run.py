@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import sys
 import traceback
 
@@ -26,7 +27,9 @@ from engine import Engine, RunLocked, load_eligible
 from history import History
 from alerts import AlertEngine
 import publisher
+import rebuild as rebuild_mod
 
+SPINE_HARD_LIMIT_H = 96      # refuse beyond 4 days; warn before that
 LOG_FILE = config.LOGS / f"run_{dt.datetime.now().strftime('%Y%m%d')}.log"
 
 
@@ -126,6 +129,8 @@ def main() -> int:
     ap.add_argument('--resume')
     ap.add_argument('--alerts')
     ap.add_argument('--batch-size', type=int)
+    ap.add_argument('--no-rebuild', action='store_true',
+                    help='skip dashboard regeneration (publishes the existing file)')
     ap.add_argument('--publish', action='store_true',
                     help='publish the run to the PH Dashboard (refused unless approved)')
     ap.add_argument('--skip-freshness', action='store_true',
@@ -182,11 +187,20 @@ def main() -> int:
 
     mode = 'manual_full' if a.manual_full else 'full_daily'
 
+    # The ASIN spine ages slowly; the Buy Box reading is what changes daily and comes
+    # from ledsone, which IS reachable. So a spine a day or two old still produces a
+    # useful, honest run - it is reported loudly rather than silently accepted, and
+    # refused outright once it is too old to defend.
     fresh, detail = spine_freshness()
+    stale_hard, _ = spine_freshness(max_age_hours=SPINE_HARD_LIMIT_H)
     log(f"upstream freshness: {'OK' if fresh else 'STALE'} - {detail}")
-    if not fresh and not a.skip_freshness:
-        log('REFUSED: upstream ASIN refresh has not completed. '
-            'Restage the PH spine, or pass --skip-freshness to override deliberately.')
+    if not fresh:
+        log(f'WARNING: the PH ASIN spine is stale. The Buy Box data is still current, '
+            f'but new or removed ASINs will not be reflected. Restage '
+            f'04_DATA/ph_spine.json to clear this.')
+    if not stale_hard and not a.skip_freshness:
+        log(f'REFUSED: the spine is older than {SPINE_HARD_LIMIT_H}h. Restage it, or pass '
+            '--skip-freshness to override deliberately.')
         return 5
 
     try:
@@ -200,8 +214,33 @@ def main() -> int:
         return 1
     log(json.dumps(res, indent=1))
 
+    html_path = None
+    if res['status'] == 'completed' and not a.no_rebuild:
+        try:
+            rb = rebuild_mod.rebuild(log=log)
+            html_path = rb['html']
+            log(f"rebuild: {os.path.basename(html_path)} "
+                f"({rb['bytes']:,} bytes, {rb['records']:,} records, md5 {rb['md5'][:12]})"
+                + ('' if rb['fresh_source'] else '  [source date unchanged since last build]'))
+            nt = rb.get('notif') or {}
+            log(f"notifications: {nt.get('total', 0)} in the bell - "
+                f"confirmed_loss={nt.get('confirmed_loss', 0)} "
+                f"possible_loss={nt.get('possible_loss', 0)} "
+                f"historical={nt.get('historical_signal', 0)} "
+                f"recovery={nt.get('recovery', 0)} "
+                f"stale={nt.get('data_stale', 0)} "
+                f"check_error={nt.get('check_error', 0)} "
+                f"publication_failed={nt.get('publication_failed', 0)}")
+        except rebuild_mod.RebuildFailed as e:
+            log(f'REBUILD FAILED: {e}')
+            log('Not publishing - the previous dashboard is left untouched.')
+            return 6
+    elif a.no_rebuild:
+        log('rebuild: skipped (--no-rebuild)')
+
     pub = publisher.publish(res['run_id'],
-                            dry_run=None if a.publish else True, log=log)
+                            dry_run=None if a.publish else True, log=log,
+                            html_path=html_path)
     log(f"publish: {'DRY RUN' if pub['dry_run'] else 'LIVE'} -> {pub['destination']} "
         f"({pub['published']} row(s))")
 

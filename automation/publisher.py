@@ -31,6 +31,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import pathlib
 
 import config
 from history import History
@@ -75,8 +76,31 @@ def _conn_kwargs() -> dict:
 
 def _dsn() -> str:
     """Non-secret description of the destination, safe to log."""
-    _password()
     return f'{PUBLISH_USER}@{PUBLISH_HOST}:{PUBLISH_PORT}/{PUBLISH_DB}'
+
+
+def probe() -> tuple[bool, str]:
+    """Actually open a connection.
+
+    Checking only that a password EXISTS is not the same as checking it works -
+    $PGPASSWORD on this machine belongs to the previous ph_task server and is rejected
+    by the current one. Preflight must not report 'reachable' on the strength of an
+    environment variable being set.
+    """
+    try:
+        pw = _password()
+    except PublishRefused as e:
+        return False, str(e)
+    try:
+        import psycopg
+        with psycopg.connect(host=PUBLISH_HOST, port=PUBLISH_PORT, dbname=PUBLISH_DB,
+                             user=PUBLISH_USER, password=pw, connect_timeout=15) as c:
+            with c.cursor() as cur:
+                cur.execute('SELECT 1')
+        return True, f'connected to {_dsn()}'
+    except Exception as e:
+        first = str(e).splitlines()[0] if str(e) else type(e).__name__
+        return False, f'cannot connect to {_dsn()}: {first[:120]}'
 
 
 def audience() -> list[dict]:
@@ -102,8 +126,21 @@ def build_payload(run_id: str, html_path=None) -> dict:
             raise PublishRefused(
                 f"refusing to publish: checked {run['checked']} of {run['total_eligible']}")
 
-        html_path = html_path or (config.OUTPUT /
-                                  '2026-10-14_tharsi_buy_box_monitor_v003.html')
+        if html_path is None:
+            # Single source of truth for the current dashboard version - hardcoding it
+            # here once meant a version bump could silently publish the previous
+            # dashboard (and, from v004, one with no notification bell).
+            import rebuild as _rb
+            dated = pathlib.Path(_rb.output_path())
+            if dated.exists():
+                html_path = dated
+            else:
+                prior = sorted(config.OUTPUT.glob('*_tharsi_buy_box_monitor_v004.html'))
+                if not prior:
+                    raise PublishRefused(
+                        'no v004 dashboard exists to publish - run the rebuild first')
+                html_path = prior[-1]
+        html_path = pathlib.Path(html_path)
         if not html_path.exists():
             raise PublishRefused(f'dashboard HTML missing: {html_path}')
         html = html_path.read_text(encoding='utf-8')
@@ -167,7 +204,7 @@ def records_for_export(run_id: str) -> list[dict]:
         h.close()
 
 
-def preflight(run_id: str) -> dict:
+def preflight(run_id: str, html_path=None) -> dict:
     """Everything that must be true before a production publish. Writes nothing."""
     problems, notes = [], []
     if not config.gate('publish_approved'):
@@ -178,11 +215,12 @@ def preflight(run_id: str) -> dict:
     else:
         notes.append(f'audience: {[a["assigned_user"] for a in aud]}')
     try:
-        notes.append(f'destination reachable as {_dsn()}')
+        ok_conn, why_conn = probe()
+        (notes if ok_conn else problems).append(why_conn)
     except PublishRefused as e:
         problems.append(str(e))
     try:
-        p = build_payload(run_id)
+        p = build_payload(run_id, html_path=html_path)
         notes.append(f"payload ok: {p['html_bytes']:,} bytes, md5 {p['html_md5'][:12]}, "
                      f"{p['tally']}")
     except PublishRefused as e:
@@ -193,9 +231,15 @@ def preflight(run_id: str) -> dict:
             'payload': p}
 
 
-def publish(run_id: str, dry_run: bool | None = None, log=print) -> dict:
-    """Publish to ph_task. Dry run unless explicitly approved AND dry_run=False."""
-    pf = preflight(run_id)
+def publish(run_id: str, dry_run: bool | None = None, log=print,
+            html_path=None) -> dict:
+    """Publish to ph_task. Dry run unless explicitly approved AND dry_run=False.
+
+    `html_path` is the dashboard the daily run just regenerated. Without it the
+    publisher falls back to the dated default, which on a scheduled run would mean
+    shipping an older file.
+    """
+    pf = preflight(run_id, html_path=html_path)
     if dry_run is None:
         dry_run = not pf['ready']
     if not pf['ready'] and dry_run is False:
@@ -209,11 +253,36 @@ def publish(run_id: str, dry_run: bool | None = None, log=print) -> dict:
     if dry_run:
         log(f"  publisher: DRY RUN - would UPDATE {PUBLISH_TABLE} "
             f"({len(audience())} row(s), project_code={PROJECT_CODE}), nothing written")
-        return {'run_id': run_id, 'dry_run': True, 'published': 0,
-                'destination': pf['destination'], 'problems': pf['problems'],
-                'payload_summary': (pf['payload'] or {}).get('tally')}
+        res = {'run_id': run_id, 'dry_run': True, 'published': 0,
+               'destination': pf['destination'], 'problems': pf['problems'],
+               'payload_summary': (pf['payload'] or {}).get('tally')}
+        _record_state(res)
+        return res
 
-    return _write(run_id, pf['payload'], log)
+    res = _write(run_id, pf['payload'], log)
+    _record_state(res)
+    return res
+
+
+def _record_state(res: dict) -> None:
+    """Leave the outcome of this attempt on disk.
+
+    The dashboard is built BEFORE it is published, so the only publication evidence a
+    build can honestly carry is the PREVIOUS attempt. 03_SCRIPTS/build_notifications.py
+    reads this file to raise a "Publication Failed" notice; without it the dashboard
+    would have to either stay silent or guess, and guessing is not an option.
+    """
+    try:
+        (config.DATA / 'publish_state.json').write_text(json.dumps({
+            'run_id': res.get('run_id'),
+            'attempted_at': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
+            'dry_run': bool(res.get('dry_run')),
+            'published': int(res.get('published') or 0),
+            'destination': res.get('destination'),
+            'problems': res.get('problems') or [],
+        }, indent=1), encoding='utf-8')
+    except Exception:
+        pass        # never let bookkeeping fail a publish
 
 
 def _write(run_id: str, payload: dict, log) -> dict:
