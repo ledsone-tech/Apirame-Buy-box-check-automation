@@ -1,0 +1,1155 @@
+{
+ "alerts": {
+  "B07CJHL38X|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B07CJHL38X",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-10",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "Dc 12V 360W IP20  LED Driver",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B07CSSJD3X|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B07CSSJD3X",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CL3RBUAPK-DC",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B07S9S34B2|DCVoltage|IT": {
+   "account": "DCVoltage",
+   "asin": "B07S9S34B2",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-10",
+   "marketplace": "IT",
+   "prev_observed": "2026-10-07",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "SFCR3PYBS",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 6 days old (limit 2)"
+  },
+  "B083TZC6WR|LEDSone|DE": {
+   "account": "LEDSone",
+   "asin": "B083TZC6WR",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "DE",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRFF500BM+PHHRE1HETHE3PK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B084VPHL47|LEDSone|IT": {
+   "account": "LEDSone",
+   "asin": "B084VPHL47",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "IT",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "SFCR3PCR A",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0863BZR2Z|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0863BZR2Z",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CS-SHHRYBST+SFCRYBS pck2",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B08P36VDHH|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B08P36VDHH",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-06",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-06",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-06",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-05",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "CRSF100CO+LHNSE27CO+LSDM220CO+ICST64E27",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B08PD8W1MM|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B08PD8W1MM",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRSF100BM+LHNSE27YB+LSHH240BM+ICST64E27_",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B08TMKPGZL|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B08TMKPGZL",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC772",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B093H8YG8Z|LEDSone|FR": {
+   "account": "LEDSone",
+   "asin": "B093H8YG8Z",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "FR",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "LSMS320GY+RPR44WH",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B09477YHK7|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B09477YHK7",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-10",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-08",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LDMG95E278APK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 6 days old (limit 2)"
+  },
+  "B09KNQV7L7|LEDSone|FR": {
+   "account": "LEDSone",
+   "asin": "B09KNQV7L7",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-08",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-08",
+   "marketplace": "FR",
+   "prev_observed": "2026-10-07",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRSF2003BM+PHRB1PBR40BM3PK+LSBS160GY3PK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 8 days old (limit 2)"
+  },
+  "B09LMCY4PZ|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B09LMCY4PZ",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRFF140GL+LHNSE27YB+SCRN70BM+LSUL220BB",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B09LMDT3JM|LEDSone|DE": {
+   "account": "LEDSone",
+   "asin": "B09LMDT3JM",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "DE",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "CRFF140GL+LHNSE27YB+SCRN70BM+LSUL220BS",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0B82VBRTC|LEDSone|FR": {
+   "account": "LEDSone",
+   "asin": "B0B82VBRTC",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "FR",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "PHSF1BRRCO",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0B82W84F2|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0B82W84F2",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "PHSF1AGRGB",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0BZZ1FGFP|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0BZZ1FGFP",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRSF100BM+LHNSE27YB+SCRN70BM+LSWD360BM T",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0C1T8LR3F|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0C1T8LR3F",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC897",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0C2CXYHRL|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0C2CXYHRL",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC1917",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0C2D1HNCJ|LEDSone|FR": {
+   "account": "LEDSone",
+   "asin": "B0C2D1HNCJ",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-11",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-11",
+   "marketplace": "FR",
+   "prev_observed": "2026-10-10",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC1919",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 5 days old (limit 2)"
+  },
+  "B0C4PSRDYX|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0C4PSRDYX",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-07",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-07",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-06",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC3997_A",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 9 days old (limit 2)"
+  },
+  "B0C7BZ5756|DCVoltage|IT": {
+   "account": "DCVoltage",
+   "asin": "B0C7BZ5756",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-11",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-11",
+   "marketplace": "IT",
+   "prev_observed": "2026-10-06",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LSCY290GC+RPR44WH W",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 5 days old (limit 2)"
+  },
+  "B0C7CYPP79|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0C7CYPP79",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CNP1000CH3PK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0C8V28CTZ|LEDSone|DE": {
+   "account": "LEDSone",
+   "asin": "B0C8V28CTZ",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "DE",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC4325",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0CBN21F2H|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0CBN21F2H",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "WCB1WH+RPR44WH D",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0CC9LSNXF|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0CC9LSNXF",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-10",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-09",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "LSLT360BI+RPR44WH VV",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0CDWS1SZP|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0CDWS1SZP",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "PSHNOS2BRBM",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0CG9G8PBV|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0CG9G8PBV",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "WCWODSBM+RPR44WH",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0CGRJ5PM4|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0CGRJ5PM4",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "CRSF100BM+SPSPLBM+PHRNWP2RBM",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0CMCPXP21|LEDSone|DE": {
+   "account": "LEDSone",
+   "asin": "B0CMCPXP21",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "DE",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRFF500FG+WCCY1ROGD3PK+LDDTCE27123PK_DE",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0CNZ99K1N|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0CNZ99K1N",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC4391AR",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0CVH12NPC|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0CVH12NPC",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-15T17:55:54+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-03",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "RWWPSY0680YE",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0D44ZF4KW|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0D44ZF4KW",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "PHSF2ROTRO+ICST64E27",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0D6NBRV3X|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0D6NBRV3X",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-10",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-09",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "COY9ABM3PK",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0D7MFDRTC|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0D7MFDRTC",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LDMG95E2745PK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0D7ZTRLBH|LEDSone|DE": {
+   "account": "LEDSone",
+   "asin": "B0D7ZTRLBH",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "DE",
+   "prev_observed": "2026-10-09",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LSCY290BM2PK+RPR44WH2PK- TA",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0D9QL4BJ2|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0D9QL4BJ2",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CL2RGY A",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0DBL9YWDM|LEDSone|FR": {
+   "account": "LEDSone",
+   "asin": "B0DBL9YWDM",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-15T17:55:54+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "FR",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LSDO210YE2PK+RPR44WH2PK CC",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0DCDSZ719|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0DCDSZ719",
+   "events": [
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-13",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-16T09:17:00+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-13",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-12",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LDSG95DIE2743PK j",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0DH22XKVS|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0DH22XKVS",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-15T17:55:54+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "LSHQ160BS2PK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0DH9CZJ14|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0DH9CZJ14",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CL3TRO5PK-JK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0DK98XPXQ|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0DK98XPXQ",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-11",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-11",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-11",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-10",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "CRFF100FG",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0DNJFD3CJ|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0DNJFD3CJ",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "PCBSF2MSN",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0DSBVY2DZ|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0DSBVY2DZ",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-07",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-07",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-05",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRSF100BM+PHUP1PBRBM+LSH3325HE GG",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 9 days old (limit 2)"
+  },
+  "B0DVSTK6T8|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0DVSTK6T8",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-15T17:55:54+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-08",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC8256",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 3 days old (limit 2)"
+  },
+  "B0DZ216Q38|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0DZ216Q38",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-10",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-10",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-08",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "RWWPSY08150YE2PK-U",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 6 days old (limit 2)"
+  },
+  "B0F7QNZ95S|LEDSone|DE": {
+   "account": "LEDSone",
+   "asin": "B0F7QNZ95S",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-11",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-11",
+   "marketplace": "DE",
+   "prev_observed": "2026-10-09",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "ENC8614",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 5 days old (limit 2)"
+  },
+  "B0F8ML4W33|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0F8ML4W33",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-10",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "ENC8743_AB",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0FL79WWJK|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0FL79WWJK",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    },
+    {
+     "at": "2026-10-16T09:17:00+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "RECOVERED"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T09:17:00+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "recovered_at": "2026-10-16T09:17:00+05:30",
+   "sku": "PHSF2AGTGB2PK+ICST64E272PK",
+   "state": "RECOVERED",
+   "state_reason": "reliable reading returned to YES (evidence not fresh; recovery provisional)"
+  },
+  "B0G4QXV4B3|DCVoltage|UK": {
+   "account": "DCVoltage",
+   "asin": "B0G4QXV4B3",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-12",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-16T10:15:51+05:30",
+   "latest_observed": "2026-10-12",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-11",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "CRSF100BC+PHHF1PBRBC+LSWD360BC",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 4 days old (limit 2)"
+  },
+  "B0GXB7RGZK|LEDSone|UK": {
+   "account": "LEDSone",
+   "asin": "B0GXB7RGZK",
+   "events": [
+    {
+     "at": "2026-10-15T16:34:06+05:30",
+     "latest_observed": "2026-10-06",
+     "state": "STALE"
+    }
+   ],
+   "first_detected": "2026-10-15T16:34:06+05:30",
+   "last_evaluated": "2026-10-15T17:55:54+05:30",
+   "latest_observed": "2026-10-06",
+   "marketplace": "UK",
+   "prev_observed": "2026-10-01",
+   "prev_status": "YES",
+   "priority_category": "Scale / Fix Now",
+   "sku": "WCBSF90FG2PK+RPR44WH2PK",
+   "state": "STALE",
+   "state_reason": "qualifying transition, but the latest observation is 9 days old (limit 2)"
+  }
+ },
+ "meta": {
+  "build_date": "2026-10-16",
+  "evidence_max_age_days": 2,
+  "latest_complete_source_date": "2026-10-13",
+  "now": "2026-10-16T10:15:51+05:30",
+  "priority_asin_count": 1730
+ },
+ "updated_at": "2026-10-16T10:15:51+05:30"
+}

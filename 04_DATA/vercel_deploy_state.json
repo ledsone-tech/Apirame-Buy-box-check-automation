@@ -1,0 +1,578 @@
+[
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T15:41:40+05:30",
+  "dry_run": true,
+  "status": "failed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3152399,
+    "md5": "4115861c16c1fcbf599bc4729c350918",
+    "records": 20821,
+    "alerts": 71
+   }
+  },
+  "error": "DeployRefused: cannot read project settings for bbca-dashboard-staff",
+  "finished_at": "2026-10-15T15:41:43+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T15:42:15+05:30",
+  "dry_run": true,
+  "status": "dry_run_ok",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3152399,
+    "md5": "4115861c16c1fcbf599bc4729c350918",
+    "records": 20821,
+    "alerts": 71
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   }
+  },
+  "finished_at": "2026-10-15T15:42:18+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T15:42:40+05:30",
+  "dry_run": false,
+  "status": "failed",
+  "steps": {},
+  "error": "DeployRefused: vercel_deploy_approved gate is not set - unattended deployment is not authorised",
+  "finished_at": "2026-10-15T15:42:40+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T15:44:53+05:30",
+  "dry_run": true,
+  "status": "dry_run_ok",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3152399,
+    "md5": "4115861c16c1fcbf599bc4729c350918",
+    "records": 20821,
+    "alerts": 71
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   }
+  },
+  "finished_at": "2026-10-15T15:44:56+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:44:20+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "failed",
+  "steps": {},
+  "error": "DeployRefused: vercel_deploy_approved gate is not set - unattended deployment is not authorised (a person can deploy a validated build with --live --manual)",
+  "finished_at": "2026-10-15T16:44:20+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:44:20+05:30",
+  "dry_run": true,
+  "manual": false,
+  "status": "dry_run_ok",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3186238,
+    "md5": "ffada3a44a474593196528d82af6708c",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   }
+  },
+  "finished_at": "2026-10-15T16:44:23+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:44:30+05:30",
+  "dry_run": true,
+  "manual": false,
+  "status": "dry_run_ok",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3186238,
+    "md5": "ffada3a44a474593196528d82af6708c",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   }
+  },
+  "finished_at": "2026-10-15T16:44:33+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:47:20+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "failed",
+  "steps": {},
+  "error": "DeployRefused: vercel_deploy_approved gate is not set - unattended deployment is not authorised (a person can deploy a validated build with --live --manual)",
+  "finished_at": "2026-10-15T16:47:20+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:48:59+05:30",
+  "dry_run": false,
+  "manual": true,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3186238,
+    "md5": "ffada3a44a474593196528d82af6708c",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T16:49:21+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:54:31+05:30",
+  "dry_run": true,
+  "manual": false,
+  "status": "dry_run_ok",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3186238,
+    "md5": "ffada3a44a474593196528d82af6708c",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   }
+  },
+  "finished_at": "2026-10-15T16:54:34+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T16:56:11+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3186238,
+    "md5": "ffada3a44a474593196528d82af6708c",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T16:56:31+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T17:09:34+05:30",
+  "dry_run": false,
+  "manual": true,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3191394,
+    "md5": "4e60d5667eaa90cd3660e97f400dcd78",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T17:10:01+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T17:11:19+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3191394,
+    "md5": "7ba4982bf2fa1eb7016cbef59b4902fc",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T17:11:49+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T17:13:41+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3191394,
+    "md5": "658de4986de0b3046c8119b72d8a64de",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T17:14:07+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T17:17:53+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3191394,
+    "md5": "e1a2f56895165e93bc4652486b9962fc",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T17:18:18+05:30"
+ },
+ {
+  "date": "2026-10-15",
+  "started_at": "2026-10-15T17:56:09+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3191394,
+    "md5": "ac1675539530edc7a538cff753922f7c",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-15.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2020,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-15T17:56:38+05:30"
+ },
+ {
+  "date": "2026-10-16",
+  "started_at": "2026-10-16T09:18:21+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3202181,
+    "md5": "7abeb9945f0526449b45dc1b769383bd",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-16.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "anonymous_status": 401,
+    "anonymous_bytes": 2350,
+    "authenticated_check": "requires credentials; run verify_login.py"
+   }
+  },
+  "finished_at": "2026-10-16T09:19:00+05:30"
+ },
+ {
+  "date": "2026-10-16",
+  "started_at": "2026-10-16T09:44:51+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "failed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3191458,
+    "md5": "972379c595216d782b6c24c632579c4d",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-16.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "rolled_back": true
+  },
+  "error": "DeployRefused: anonymous /dashboard returned 200 - the deployment may be exposing data. Investigate immediately.",
+  "finished_at": "2026-10-16T09:45:19+05:30"
+ },
+ {
+  "date": "2026-10-16",
+  "started_at": "2026-10-16T10:00:48+05:30",
+  "dry_run": false,
+  "manual": false,
+  "status": "failed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3193477,
+    "md5": "9517e10c5be34dde7134572dcdf0075f",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-16.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "rolled_back": true
+  },
+  "error": "DeployRefused: anonymous /dashboard returned 200 - the deployment may be exposing data. Investigate immediately.",
+  "finished_at": "2026-10-16T10:01:16+05:30"
+ },
+ {
+  "date": "2026-10-16",
+  "started_at": "2026-10-16T10:04:15+05:30",
+  "dry_run": false,
+  "manual": true,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3193477,
+    "md5": "9517e10c5be34dde7134572dcdf0075f",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-16.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "access_model": "public (public_dashboard_approved)",
+    "anonymous_status": 200,
+    "anonymous_bytes": 3193477,
+    "served_md5": "9517e10c5be34dde7134572dcdf0075f",
+    "integrity": "served bytes match the validated artifact"
+   }
+  },
+  "finished_at": "2026-10-16T10:04:42+05:30"
+ },
+ {
+  "date": "2026-10-16",
+  "started_at": "2026-10-16T10:16:48+05:30",
+  "dry_run": false,
+  "manual": true,
+  "status": "deployed",
+  "steps": {
+   "source": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+   "validation": {
+    "path": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-16_tharsi_buy_box_monitor_v005.html",
+    "bytes": 3197054,
+    "md5": "a82f5805599314fb01b3461019c92e99",
+    "records": 20821,
+    "alerts": 0
+   },
+   "target": {
+    "project": "bbca-dashboard-staff",
+    "framework": "fastapi",
+    "ssoProtection": "all_except_custom_domains"
+   },
+   "stage": {
+    "staged": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\dashboard.html",
+    "dated": "C:\\Users\\LED 222\\bbca-private-auth\\api\\_private\\2026-10-16.html",
+    "rollback_available": true
+   },
+   "deployment_url": "https://bbca-dashboard-staff.vercel.app",
+   "verification": {
+    "url": "https://bbca-dashboard-staff.vercel.app",
+    "access_model": "public (public_dashboard_approved)",
+    "anonymous_status": 200,
+    "anonymous_bytes": 3197054,
+    "served_md5": "a82f5805599314fb01b3461019c92e99",
+    "integrity": "served bytes match the validated artifact"
+   }
+  },
+  "finished_at": "2026-10-16T10:17:15+05:30"
+ }
+]

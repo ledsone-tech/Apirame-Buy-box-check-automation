@@ -8,8 +8,12 @@
     "history_write_approved": false,
     "priority_rule_approved": false,
     "alert_delivery_approved": false,
-    "publish_approved": false
+    "publish_approved": false,
+    "vercel_deploy_approved": false,
+    "public_dashboard_approved": false
   },
+
+  "_public_dashboard_approved": "Set this ONLY if the owner has decided the dashboard is public with no login. It changes what deploy_vercel.verify() asserts: with the gate false (the default) a deploy is REFUSED unless anonymous /dashboard is turned away, which is the safe behaviour; with it true, anonymous 200 is expected and the check instead requires the served bytes to match the md5 of the artifact just validated. The check is never removed, only re-pointed - and only an explicit approval may re-point it. The owner set this on 2026-10-16 for bbca-dashboard-staff; see bbca-private-auth/README.md for what that exposes.",
 
   "_publish_audience": "Who receives the dashboard in ph_task. Never guessed - the publisher refuses to run with an empty audience. Use the exact ph_task spelling, e.g. Tharsika(jaffna).",
   "publish_audience": [],

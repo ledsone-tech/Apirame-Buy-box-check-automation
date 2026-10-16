@@ -13,6 +13,10 @@ Writes: 04_DATA/dashboard_rows_v003.json, 04_DATA/summary_v003.json
 import json
 import os
 import datetime
+from zoneinfo import ZoneInfo
+
+# Execution timestamps are Asia/Colombo, stated rather than inherited from the machine.
+COLOMBO = ZoneInfo('Asia/Colombo')
 
 ROOT = r'C:\Users\LED 222\Buy_Box_Check_Automation_Tharsi'
 D = os.path.join(ROOT, '04_DATA')
@@ -30,7 +34,14 @@ GROUP = {'SRM SUPPLIES': 'SRM Suppliers (sub_source 9)'}
 rows = json.load(open(os.path.join(D, 'dashboard_rows_v002.json'), encoding='utf-8'))
 live = json.load(open(os.path.join(E, 'phase4_ten_uk.json'), encoding='utf-8'))
 
-BUILD_DATE = datetime.date(2026, 10, 14)
+# Derived, never hardcoded. These were literals (BUILD_DATE 2026-10-14,
+# source_max_date '2026-10-12', source_latest_complete_date '2026-10-11'), which froze
+# every staleness figure and the dashboard banner at the day they were written, and made
+# rebuild.py's freshness guard compare a constant with itself.
+BUILD_DATE = datetime.datetime.now(COLOMBO).date()
+_meta = json.load(open(os.path.join(D, 'extract_meta.json'), encoding='utf-8'))
+SOURCE_MAX_DATE = _meta.get('source_max_date_raw') or _meta.get('max_report_date')
+SOURCE_LATEST_COMPLETE = _meta.get('source_latest_complete_date') or _meta.get('max_report_date')
 
 
 def norm(s):
@@ -104,11 +115,32 @@ summary = {
     'px_available': sum(r.get('px_status') == 'available' for r in out),
     'max_stale_days': max((r['stale_days'] for r in out if r['stale_days'] is not None), default=None),
     'latest_checked': max((r['last_checked'] for r in out if r['last_checked']), default=None),
-    'source_max_date': '2026-10-12',
-    'source_latest_complete_date': '2026-10-11',
+    'source_max_date': SOURCE_MAX_DATE,
+    'source_latest_complete_date': SOURCE_LATEST_COMPLETE,
+    'incomplete_dates_skipped': _meta.get('skipped_incomplete_dates') or [],
+    'completeness_threshold_rows': _meta.get('completeness_threshold_rows'),
+    # Feed-freshness alert, carried straight from the extract so the dashboard can say
+    # the source loader is behind instead of quietly showing an older date.
+    'feed_alert': bool(_meta.get('feed_alert')),
+    'feed_alert_reasons': _meta.get('feed_alert_reasons') or [],
+    'feed_age_hours': _meta.get('feed_age_hours'),
+    'feed_lag_days': _meta.get('feed_lag_days'),
+    'expected_lag_days': _meta.get('expected_lag_days'),
+    # --- the three distinct timestamps the dashboard must not conflate ---------
+    # 1. REPORT DATE - which day Amazon's numbers describe.
+    #    business_reports.amz_sales_and_traffic_by_asin."date"
+    'latest_complete_report_date': SOURCE_LATEST_COMPLETE,
+    # 2. WAREHOUSE INGESTION - when the newest in-scope row was written here.
+    #    max(business_reports.amz_sales_and_traffic_by_asin.created_at), UTC -> Colombo
+    'source_last_write_colombo': _meta.get('source_last_write_colombo'),
+    'source_last_write_utc': _meta.get('source_last_write_utc'),
+    # 3. AUTOMATION EXECUTION - when this build actually ran.
+    'extract_ran_at': _meta.get('extracted_at'),
+    'execution_timezone': 'Asia/Colombo',
+    'build_date': BUILD_DATE.isoformat(),
     'token_status': TOKEN_STATUS,
     'our_tokens': OUR_TOKENS,
-    'built_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
+    'built_at': datetime.datetime.now(COLOMBO).isoformat(timespec='seconds'),
 }
 
 json.dump(out, open(os.path.join(D, 'dashboard_rows_v003.json'), 'w', encoding='utf-8'))

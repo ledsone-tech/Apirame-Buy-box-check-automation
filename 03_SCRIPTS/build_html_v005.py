@@ -124,6 +124,14 @@ TPL = r'''<!doctype html>
   header h1{margin:0;font-size:21px;font-weight:700;letter-spacing:.2px}
   header h1 span{font-weight:400;opacity:.55;margin:0 8px}
   .refreshed{font-size:13px;opacity:.85}
+  /* Three stamps that used to be one ambiguous "Last verified check". They answer
+     three different questions and must never be read as one: which day the Amazon
+     numbers describe, when the warehouse last received data, and when this build ran. */
+  .stamps{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;line-height:1.35}
+  .stamps>div{display:flex;flex-direction:column}
+  .stamps span{opacity:.7;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  .stamps b{font-size:13px;font-weight:600}
+  .stamps .late b{color:#ffd0cc}
 
   /* ---------- notification bell + panel (v004) ---------- */
   .hdrRight{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -186,6 +194,18 @@ TPL = r'''<!doctype html>
   .nEmpty{padding:34px 20px;text-align:center;color:var(--muted);font-size:13.5px}
   .nNote{margin:10px auto 0;max-width:330px;background:#f4f6fa;border:1px solid var(--line);
          border-radius:6px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5}
+  /* state summary: losses and data problems side by side but never added together */
+  .nStats{display:flex;gap:6px;flex-wrap:wrap;padding:11px 18px;
+          border-bottom:1px solid var(--line);background:#fbfcfe}
+  .nStat{font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);
+         border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .nStat b{font-weight:700;color:var(--ink)}
+  .nStat.red b{color:var(--red)} .nStat.amber b{color:#8a6d00}
+  .nStat.green b{color:var(--green)} .nStat.grey b{color:var(--muted)}
+  .nSect{padding:12px 18px 6px;font-size:11.5px;text-transform:uppercase;
+         letter-spacing:.4px;color:var(--muted);border-top:1px solid var(--line)}
+  .nItem.sSTALE{border-left-color:var(--amber)}
+  .nItem.sRECOVERED{border-left-color:var(--green)}
   .nFoot{padding:11px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);
          flex:0 0 auto}
   .nMore{display:block;width:100%;background:#f3f5f9;border:0;border-top:1px solid var(--line);
@@ -207,6 +227,16 @@ TPL = r'''<!doctype html>
   .filters input:focus,.filters select:focus{outline:2px solid #c3d4ec;outline-offset:-1px}
   #runCheck{flex:0 0 auto;background:var(--orange);color:#fff;border:0;border-radius:6px;
             padding:12px 30px;font-size:15px;font-weight:700;cursor:pointer}
+  #runCheck:disabled{opacity:.6;cursor:progress}
+  /* Run Check status: one line under the filter row, never a modal */
+  .rcStatus{flex:1 1 100%;margin:-6px 0 2px;padding:10px 14px;border-radius:6px;
+            font-size:13.5px;border:1px solid var(--line);background:#fff;
+            display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .rcStatus .d{color:var(--muted);font-size:12.5px}
+  .rcStatus.wait{background:#eef3fb;border-color:#c3d4ec;color:#24456f}
+  .rcStatus.ok{background:#e7f6ed;border-color:#b6e0c6;color:#1b6e3d}
+  .rcStatus.warn{background:#fff8e6;border-color:#f0dca0;color:#6b5300}
+  .rcStatus.err{background:#fdecea;border-color:#f0b6b2;color:#8d2f2a}
   #runCheck:hover{filter:brightness(.95)}
 
   /* summary cards */
@@ -219,6 +249,11 @@ TPL = r'''<!doctype html>
   .banner{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);
           border-radius:6px;padding:12px 18px;margin-bottom:14px;font-size:13px}
   .banner.warn{border-left-color:var(--amber);background:#fffdf5}
+  /* Feed alert: the source loader is behind. Red, because unlike the permanent
+     "historical data" banner this is a fault that needs somebody to act. */
+  .banner.alert{border-left-color:var(--red);background:#fdf2f1}
+  .banner.alert ul{margin:6px 0 0;padding-left:20px}
+  .banner.alert li{margin:2px 0}
   .card .lbl{color:var(--muted);font-size:14px;margin-bottom:12px}
   .card .val{font-size:30px;font-weight:700;letter-spacing:-.5px}
   .card.g .val{color:var(--green)} .card.r .val{color:var(--red)}
@@ -312,7 +347,14 @@ TPL = r'''<!doctype html>
 <header>
   <h1>PH Dashboard <span>|</span> Buy Box Monitor</h1>
   <div class="hdrRight">
-    <div class="refreshed">Last verified check: <b id="hdrDate"></b></div>
+    <div class="stamps">
+      <div id="sReport" title="The day Amazon's Buy Box numbers describe. Source column: business_reports.amz_sales_and_traffic_by_asin.date - the newest date whose load passed the completeness test.">
+        <span>Latest Complete Buy Box Report</span><b id="hdrReport"></b></div>
+      <div id="sFeed" title="When the newest in-scope row was written into the warehouse. Source column: max(business_reports.amz_sales_and_traffic_by_asin.created_at), stored in UTC, shown in Asia/Colombo. This is ingestion time, NOT the day the data describes.">
+        <span>Last Warehouse Data Update</span><b id="hdrFeed"></b></div>
+      <div id="sRun" title="When this dashboard was actually built by the automation (Asia/Colombo).">
+        <span>Last Automation Check</span><b id="hdrRun"></b></div>
+    </div>
     <button id="bellBtn" aria-label="High-priority Buy Box loss alerts" aria-expanded="false"
             aria-controls="nPanel" title="High-priority Buy Box loss alerts">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -343,6 +385,7 @@ TPL = r'''<!doctype html>
     <div class="card n"><div class="lbl">Not Verified</div><div class="val" id="cNv">0</div></div>
   </div>
 
+  <div class="banner alert" id="bFeed" style="display:none"></div>
   <div class="banner warn" id="bStale"></div>
   <div class="notice" id="notice"></div>
 
@@ -743,18 +786,136 @@ el('exp').onclick = function(){
 };
 
 /* ---------- Run Check ---------- */
-el('runCheck').onclick = function(){
-  alert(
-    'Run Check is not connected to a live checking service.\n\n' +
-    'This is a standalone offline HTML file. Running a real check needs either:\n' +
-    '  - the Amazon SP-API (live featured-offer ownership), or\n' +
-    '  - a backend that re-queries the PostgreSQL sources.\n\n' +
-    'Neither is available to this file, so no status, reason or timestamp has been changed.\n\n' +
-    'Status as at this build: no SP-API integration exists in the estate, and browser-based\n' +
-    'checking is currently blocked by an Amazon automated-access control.\n\n' +
-    'The data shown is the verified snapshot described in the footer.'
-  );
-};
+/* ================= Run Check =================
+   Served from Vercel, this posts a job to /api/jobs; a worker on the Windows machine
+   claims it and re-runs the approved warehouse check. Opened as a local file:// copy
+   there is no backend, so it says so instead of pretending.
+
+   What it is NOT: a live Amazon Buy Box lookup. The check re-reads the historical
+   Sales & Traffic report, and every message here says which. */
+(function(){
+  const btn = el('runCheck');
+  const online = location.protocol === 'http:' || location.protocol === 'https:';
+  let polling = null, busy = false;
+
+  const bar = document.createElement('div');
+  bar.id = 'rcStatus';
+  bar.className = 'rcStatus';
+  bar.hidden = true;
+  btn.parentNode.insertBefore(bar, btn.nextSibling);
+
+  function show(kind, text, detail){
+    bar.hidden = false;
+    bar.className = 'rcStatus ' + kind;
+    bar.innerHTML = '<b>' + esc(text) + '</b>'
+      + (detail ? '<span class="d">' + esc(detail) + '</span>' : '');
+  }
+
+  function setBusy(on){
+    busy = on;
+    btn.disabled = on;                      /* a second click cannot create a second job */
+    btn.textContent = on ? 'Checking…' : 'Run Check';
+  }
+
+  const STATE_TEXT = {
+    queued:  ['wait',  'Queued'],
+    claimed: ['wait',  'Starting'],
+    running: ['wait',  'Running'],
+    done:    ['ok',    'Check complete'],
+    no_new_data: ['warn', 'No new source data'],
+    skipped: ['warn',  'Not started'],
+    failed:  ['err',   'Check failed'],
+    cancelled: ['warn','Cancelled']
+  };
+
+  function render(job){
+    const [kind, label] = STATE_TEXT[job.status] || ['wait', job.status];
+    const r = job.result || {};
+    let detail = job.message || '';
+    if (r.source_latest_complete_date && job.status === 'done')
+      detail += ' Latest complete source: ' + r.source_latest_complete_date + '.';
+    if (r.finished_at) detail += ' Checked ' + String(r.finished_at).slice(0,16).replace('T',' ') + '.';
+    show(kind, label, detail);
+
+    if (job.status === 'done' && r.changed){
+      show('ok', label, detail + ' Reloading with the new data…');
+      setTimeout(function(){ location.reload(); }, 2500);
+      return true;
+    }
+    return ['done','no_new_data','failed','skipped','cancelled'].indexOf(job.status) >= 0;
+  }
+
+  function poll(id){
+    clearInterval(polling);
+    let tries = 0;
+    polling = setInterval(function(){
+      tries++;
+      if (tries > 240){            /* 20 minutes, then stop asking */
+        clearInterval(polling); setBusy(false);
+        show('err', 'Timed out waiting for the result',
+             'The job may still be running on the automation machine.');
+        return;
+      }
+      fetch('/api/jobs?action=status&id=' + encodeURIComponent(id), {headers:{Accept:'application/json'}})
+        .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+        .then(function(d){
+          if (!d.job) return;
+          if (render(d.job)){ clearInterval(polling); setBusy(false); }
+        })
+        .catch(function(e){
+          clearInterval(polling); setBusy(false);
+          show('err', 'Lost contact with the service', String(e.message || e));
+        });
+    }, 5000);
+  }
+
+  btn.onclick = function(){
+    if (!online){
+      show('warn', 'Run Check needs the hosted dashboard',
+           'This is a local copy of the file, so there is no backend to run a check. '
+           + 'Open the dashboard from its URL and sign in.');
+      return;
+    }
+    if (busy) return;
+    setBusy(true);
+    show('wait', 'Requesting a check…', '');
+    fetch('/api/jobs', {
+      method: 'POST',
+      headers: {'X-BBCA-Request': 'run-check', Accept: 'application/json'}
+    })
+      .then(function(r){
+        if (r.status === 401){ throw new Error('Your session has expired. Sign in again.'); }
+        if (r.status === 403){ throw new Error('Request blocked by the server.'); }
+        return r.json().then(function(d){ return {status: r.status, d: d}; });
+      })
+      .then(function(res){
+        const job = res.d.job;
+        if (!job) throw new Error(res.d.message || 'No job was created.');
+        if (res.d.duplicate)
+          show('wait', 'A check is already running', 'Following the existing job instead of starting a second one.');
+        else
+          show('wait', 'Queued', 'Waiting for the automation machine to pick it up…');
+        poll(job.id);
+      })
+      .catch(function(e){
+        setBusy(false);
+        show('err', 'Could not start the check', String(e.message || e));
+      });
+  };
+
+  /* If a check is already in flight when the page loads, follow it. */
+  if (online){
+    fetch('/api/jobs', {headers:{Accept:'application/json'}})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        const j = d && d.latest;
+        if (j && ['queued','claimed','running'].indexOf(j.status) >= 0){
+          setBusy(true); render(j); poll(j.id);
+        }
+      })
+      .catch(function(){ /* not signed in, or no backend: leave the button idle */ });
+  }
+})();
 
 /* ---------- events ---------- */
 ['q','fMkt','fCat','fStat','fAcct'].forEach(id=>{
@@ -778,7 +939,17 @@ el('tb').addEventListener('click', e=>{
    the bell reports an empty feed rather than a count, and if no approved
    high-priority rule exists the feed is empty by construction. */
 const NF   = PAY.notif || {notifications:[], counts:{}, total:0};
-const NOTE = (NF.notifications || []).filter(n => n.type === 'high_priority_loss');
+const ALL  = (NF.notifications || []).filter(n => n.type === 'high_priority_loss');
+
+/* The bell counts CONFIRMED OPEN losses only - NEW and ACTIVE. STALE and RECOVERED
+   are shown in the panel but never added to the loss count, and checking issues are a
+   separate figure entirely. Mixing a data-freshness problem into a Buy Box loss count
+   is how 71 false alerts reached this dashboard on 2026-10-15. */
+const CONFIRMED = ALL.filter(n => n.state === 'NEW' || n.state === 'ACTIVE');
+const OTHER     = ALL.filter(n => n.state === 'STALE' || n.state === 'RECOVERED');
+const NOTE = CONFIRMED;
+const ISSUES = NF.checking_issues || [];
+const STC = NF.states || {};
 
 /* ---- read/unread state: this browser only ---- */
 const LSKEY = 'bbox_notif_read_v1';
@@ -818,44 +989,73 @@ function bell(){
 }
 
 /* ---- one alert card: exactly the fields the requirement names ---- */
+const STATE_CLASS = {NEW:'red', ACTIVE:'red', STALE:'amber', RECOVERED:'green'};
+
 function nCardBody(n){
+  const age = n.evidence_age_days;
   return '<div class="nBody">'
     + '<span class="t">SKU</span> ' + esc(n.sku || 'not available')
     + '<br><span class="t">Account</span> ' + esc(n.account)
     + ' &middot; <span class="t">Marketplace</span> ' + esc(n.marketplace)
-    + '<br><span class="t">Buy Box</span> Previous <b>YES</b>'
+    + ' &middot; <span class="t">Priority</span> ' + esc(n.priority_category || 'High')
+    + '<br><span class="t">Buy Box</span> Previous <b>' + esc(n.prev_status || '?') + '</b>'
     + (n.prev_pct!=null ? ' ('+n.prev_pct+'%)' : '')
-    + ' <span class="arrow">&rarr;</span> Current <b>NO</b>'
+    + ' <span class="arrow">&rarr;</span> Latest <b>' + esc(n.curr_status || '?') + '</b>'
     + (n.curr_pct!=null ? ' ('+n.curr_pct+'%)' : '')
     + '<br><span class="t">Reason</span> ' + esc(n.reason || 'Unknown')
+    + '<br><span class="t">Why this state</span> ' + esc(n.state_reason || '')
     + '</div>'
-    + '<div class="nMeta"><span>Evidence as at <b>' + esc(n.as_at||'not available') + '</b>'
-    + (n.prev_date ? ' (previous reading ' + esc(n.prev_date) + ')' : '')
-    + (n.age_days!=null ? ' &middot; ' + n.age_days + ' day' + (n.age_days===1?'':'s')
-                          + ' old at build' : '')
+    + '<div class="nMeta"><span>Observed <b>' + esc(n.prev_observed||'?') + '</b>'
+    + ' &rarr; <b>' + esc(n.latest_observed||'?') + '</b>'
+    + (age!=null ? ' &middot; ' + age + ' day' + (age===1?'':'s') + ' old' : '')
+    + (n.detected_at ? ' &middot; detected ' + esc(String(n.detected_at).slice(0,16).replace('T',' ')) : '')
     + '</span><button class="nMark" data-m="'+esc(n.id)+'"'
     + (isRead(n) ? ' hidden' : '') + '>Mark as read</button></div>';
+}
+
+/* Losses and data problems, counted apart and labelled apart. */
+function nStateSummary(){
+  const row = (label, n, cls) =>
+    '<span class="nStat ' + cls + '"><b>' + (n||0).toLocaleString() + '</b> ' + label + '</span>';
+  return '<div class="nStats">'
+    + row('new', STC.new, 'red') + row('active', STC.active, 'red')
+    + row('stale', STC.stale, 'amber') + row('recovered', STC.recovered, 'green')
+    + row('checking issues', STC.checking_issues, 'grey')
+    + '</div>';
 }
 
 function nRender(){
   const slice = NOTE.slice(0, nLimit);
 
+  const card = (n,i) =>
+      '<div class="nItem s'+esc(n.state)+(isRead(n)?' read':'')
+    + '" data-i="'+i+'" role="button" tabindex="0">'
+    + '<div class="nTop"><span class="nTag '+(STATE_CLASS[n.state]||'amber')+'">'
+    + esc(n.state)+'</span>'
+    + '<span class="nPri">'+esc(n.priority_category||'High')+'</span>'
+    + '<b>'+esc(n.asin)+'</b>'
+    + '<span class="nDot" title="unread"></span></div>'
+    + nCardBody(n) + '</div>';
+
   if (!NOTE.length){
-    el('nList').innerHTML = '<div class="nEmpty">No high-priority Buy Box loss alerts.'
+    el('nList').innerHTML = nStateSummary()
+      + '<div class="nEmpty">No confirmed high-priority Buy Box loss alerts.'
       + (NF.priority_rule_approved ? ''
           : '<div class="nNote">' + esc(NF.priority_note
               || 'High-priority alert criteria not configured.')
             + ' No ASIN can be treated as high-priority until that is resolved, '
             + 'so no alert is generated.</div>')
-      + '</div>';
+      + (STC.stale ? '<div class="nNote"><b>' + STC.stale + '</b> signal(s) are open but '
+          + 'unverified: the evidence is older than the freshness limit, so they are '
+          + 'neither confirmed nor closed. This is not a count of Buy Box losses.</div>' : '')
+      + (STC.checking_issues ? '<div class="nNote"><b>' + STC.checking_issues + '</b> '
+          + 'high-priority row(s) have no reliable current reading (NOT VERIFIED or '
+          + 'absent). A checking issue, not a loss.</div>' : '')
+      + '</div>'
+      + (OTHER.length ? '<div class="nSect">Unverified and recovered signals</div>'
+          + OTHER.slice(0,40).map((n,i)=>card(n,i)).join('') : '');
   } else {
-    el('nList').innerHTML = slice.map((n,i)=>
-        '<div class="nItem'+(isRead(n)?' read':'')+'" data-i="'+i+'" role="button" tabindex="0">'
-      + '<div class="nTop"><span class="nTag red">'+esc(n.label)+'</span>'
-      + '<span class="nPri">Priority: '+esc(n.priority||'High')+'</span>'
-      + '<b>'+esc(n.asin)+'</b>'
-      + '<span class="nDot" title="unread"></span></div>'
-      + nCardBody(n) + '</div>').join('')
+    el('nList').innerHTML = nStateSummary() + slice.map(card).join('')
       + (NOTE.length > slice.length
           ? '<button class="nMore" id="nMore">Show '
             + Math.min(NPER, NOTE.length-slice.length) + ' more ('
@@ -952,7 +1152,46 @@ el('nFoot').innerHTML =
 bell();
 
 /* ---------- boot ---------- */
-el('hdrDate').textContent = S.latest_checked || 'not available';
+/* Three stamps, three different questions. The old single "Last verified check" showed
+   S.latest_checked - a REPORT DATE - under a label that reads like an execution time,
+   which is why a 2026-10-15 warehouse write looked inconsistent with a 2026-10-13
+   "check". Nothing checks anything on the report date; it is the day Amazon's numbers
+   describe. */
+function stampDT(v){                       /* 'YYYY-MM-DDTHH:MM:SS+05:30' -> readable */
+  if (!v) return 'not available';
+  var s = String(v).replace('T', ' ');
+  return s.slice(0, 16);
+}
+el('hdrReport').textContent = S.latest_complete_report_date || S.latest_checked || 'not available';
+el('hdrFeed').textContent   = stampDT(S.source_last_write_colombo);
+el('hdrRun').textContent    = stampDT(S.built_at);
+/* Mark the report date as late only when the extract said so - same single source of
+   truth as the banner, so the two can never disagree. */
+if (S.feed_alert) el('sReport').className = 'late';
+
+/* Feed alert. Shown only when the extract flagged the source loader as behind, so an
+   ordinary build carries no red banner and this one means something when it appears. */
+if (S.feed_alert && (S.feed_alert_reasons||[]).length){
+  el('bFeed').style.display = '';
+  el('bFeed').innerHTML =
+      '<b>Source feed is behind &mdash; this dashboard is older than it should be.</b> '
+    + 'The Amazon Sales &amp; Traffic loader has not delivered what it owed, so the '
+    + 'newest readings below are from <b>' + esc(S.source_latest_complete_date||'')
+    + '</b> instead of about ' + (S.expected_lag_days!=null ? S.expected_lag_days : 2)
+    + ' days back. Nothing here is wrong &mdash; it is just not current, and no Buy Box '
+    + 'loss has been invented.<ul>'
+    + (S.feed_alert_reasons||[]).map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('')
+    + '</ul>'
+    + (S.source_last_write_colombo
+        ? 'Newest row written into the warehouse: <b>'
+          + esc(String(S.source_last_write_colombo).slice(0,16).replace('T',' '))
+          + '</b> Asia/Colombo'
+          + (S.feed_age_hours!=null ? ' (' + S.feed_age_hours + ' hours before this build)' : '')
+          + ' &mdash; that is an ingestion time, not a report date. '
+        : '')
+    + 'Fix the loader that writes <code>business_reports.amz_sales_and_traffic_by_asin</code>; '
+    + 'the dashboard will catch up by itself on the next build.';
+}
 
 el('bStale').innerHTML =
     '<b>Historical data.</b> Buy Box Won / Lost / Not Verified come from the Amazon '
@@ -966,8 +1205,19 @@ el('foot').innerHTML =
   + '(Amazon Sales &amp; Traffic, buy_box_percentage). ASIN list, SKU, stock, category: '
   + '<code>ph_dashboard.public.analytics_overallasinlisting</code> + <code>ph_allocation_*</code>. '
   + 'Listing status: <code>ledsone.listings.amazon_listings</code>.<br>'
+  + '<b>The three dates in the header</b> &mdash; they are not interchangeable.<br>'
+  + '&nbsp;&nbsp;1. <b>Latest Complete Buy Box Report</b> = the day Amazon&rsquo;s numbers describe, '
+  + 'from <code>business_reports.amz_sales_and_traffic_by_asin.date</code> &mdash; the newest date '
+  + 'whose load passed the completeness test (&ge; ' + (S.completeness_threshold_rows||'?')
+  + ' in-scope rows). Nothing is &ldquo;checked&rdquo; on this date; it is a reporting period.<br>'
+  + '&nbsp;&nbsp;2. <b>Last Warehouse Data Update</b> = when the newest in-scope row arrived, from '
+  + '<code>max(business_reports.amz_sales_and_traffic_by_asin.created_at)</code>, stored in UTC '
+  + '(' + esc(stampDT(S.source_last_write_utc)) + ') and shown in Asia/Colombo. An ingestion '
+  + 'timestamp always runs ahead of the report date it carries, so the two differing is normal.<br>'
+  + '&nbsp;&nbsp;3. <b>Last Automation Check</b> = when this build ran (Asia/Colombo), '
+  + 'extract at ' + esc(stampDT(S.extract_ran_at)) + '.<br>'
   + '<b>Snapshot</b> &mdash; PH listing snapshot ' + esc(S.snapshot_at ? S.snapshot_at.slice(0,16).replace('T',' ') : '')
-  + '; latest Buy Box report date ' + esc(S.max_report_date)
+  + '; latest complete Buy Box report date ' + esc(S.max_report_date)
   + '; readings taken from the most recent report row within ' + S.window_days + ' days; built ' + esc(S.built_at.replace('T',' ')) + '.<br>'
   + '<b>Grain</b> &mdash; one row per ASIN &times; seller account &times; marketplace ('
   + S.total.toLocaleString() + ' rows, uniqueness asserted at build time).<br>'

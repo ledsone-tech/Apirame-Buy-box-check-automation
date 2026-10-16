@@ -1,29 +1,16 @@
 [
  {
-  "asin": "B072R5FSMB",
+  "asin": "B083TNFR73",
   "account": "LEDSone",
   "marketplace": "UK",
   "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 18.99,
-  "old_compared_price": 0.0,
-  "old_featured_price": 17.99,
-  "old_px_date": "2026-10-14",
+  "was": "Our price is above the featured offer",
+  "spine_price": 18.89,
+  "old_compared_price": 16.89,
+  "old_featured_price": 15.89,
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
-  "asin": "B07VFV228J",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 26.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 24.69,
-  "old_px_date": "2026-09-02",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-09-02) - stale, not compared"
+  "reason": "Ambiguous: 2 of our own offers at different prices (11.83, 16.89) - 'our price' is not defined for this ASIN"
  },
  {
   "asin": "B0863BZR2Z",
@@ -36,7 +23,7 @@
   "old_compared_price": 21.89,
   "new_compared_price": 21.89,
   "featured_price": 21.89,
-  "old_px_date": "2026-10-14",
+  "old_px_date": "2026-10-15",
   "new_px_date": "2026-10-12",
   "bb_date": "2026-10-12",
   "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
@@ -50,9 +37,22 @@
   "spine_price": 19.89,
   "old_compared_price": 14.47,
   "old_featured_price": 16.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
+  "old_px_date": "2026-10-15",
+  "bb_date": "2026-10-13",
   "reason": "Ambiguous: 3 of our own offers at different prices (14.47, 15.43, 19.29) - 'our price' is not defined for this ASIN"
+ },
+ {
+  "asin": "B08LH3JKVP",
+  "account": "LEDSone",
+  "marketplace": "UK",
+  "action": "signal removed",
+  "was": "Our price is at or below the featured offer",
+  "spine_price": 30.99,
+  "old_compared_price": 0.0,
+  "old_featured_price": 30.99,
+  "old_px_date": "2026-09-11",
+  "bb_date": "2026-10-13",
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-09-11) - stale, not compared"
  },
  {
   "asin": "B09477VMYH",
@@ -94,64 +94,6 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-10 (nearest available 2026-09-09) - stale, not compared"
  },
  {
-  "asin": "B09L115HFJ",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 18.29,
-  "old_compared_price": 13.51,
-  "old_featured_price": 16.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Ambiguous: 2 of our own offers at different prices (13.51, 16.89) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B0B4K4MVSK",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is at or below the featured offer",
-  "now": "Our price is above the featured offer",
-  "spine_price": 14.17,
-  "old_compared_price": 14.07,
-  "new_compared_price": 14.07,
-  "featured_price": 11.72,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-13",
-  "bb_date": "2026-10-13",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
- },
- {
-  "asin": "B0B9K32R7K",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is above the featured offer",
-  "now": "Our price is at or below the featured offer",
-  "spine_price": 13.99,
-  "old_compared_price": 13.39,
-  "new_compared_price": 13.39,
-  "featured_price": 13.39,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-13",
-  "bb_date": "2026-10-13",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
- },
- {
-  "asin": "B0B9Y59487",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 13.79,
-  "old_compared_price": 0.0,
-  "old_featured_price": 12.49,
-  "old_px_date": "2026-10-06",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-06) - stale, not compared"
- },
- {
   "asin": "B0B9Y614SR",
   "account": "LEDSone",
   "marketplace": "UK",
@@ -163,32 +105,6 @@
   "old_px_date": "2026-10-07",
   "bb_date": "2026-10-11",
   "reason": "No price snapshot on the Buy Box reading date 2026-10-11 (nearest available 2026-10-07) - stale, not compared"
- },
- {
-  "asin": "B0BB3NVM9D",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 13.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 13.89,
-  "old_px_date": "2026-10-03",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-03) - stale, not compared"
- },
- {
-  "asin": "B0BBB3V9M6",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 13.09,
-  "old_compared_price": 0.0,
-  "old_featured_price": 13.09,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
  },
  {
   "asin": "B0BBS81CB8",
@@ -204,17 +120,17 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-11 (nearest available 2026-09-28) - stale, not compared"
  },
  {
-  "asin": "B0BLZFGY38",
+  "asin": "B0BZZ1FGFP",
   "account": "LEDSone",
   "marketplace": "UK",
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
-  "spine_price": 35.89,
+  "spine_price": 27.89,
   "old_compared_price": 0.0,
   "old_featured_price": 27.89,
-  "old_px_date": "2026-09-09",
+  "old_px_date": "2026-10-14",
   "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-09-09) - stale, not compared"
+  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
  },
  {
   "asin": "B0C2CXYHRL",
@@ -225,7 +141,7 @@
   "spine_price": 20.29,
   "old_compared_price": 16.23,
   "old_featured_price": 20.29,
-  "old_px_date": "2026-10-14",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-12",
   "reason": "Ambiguous: 2 of our own offers at different prices (15.22, 16.23) - 'our price' is not defined for this ASIN"
  },
@@ -236,9 +152,9 @@
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
   "spine_price": 15.79,
-  "old_compared_price": 15.79,
+  "old_compared_price": 12.63,
   "old_featured_price": 15.79,
-  "old_px_date": "2026-10-14",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-07",
   "reason": "Ambiguous: 2 of our own offers at different prices (12.63, 15.79) - 'our price' is not defined for this ASIN"
  },
@@ -251,48 +167,9 @@
   "spine_price": 15.89,
   "old_compared_price": 13.59,
   "old_featured_price": 15.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
+  "old_px_date": "2026-10-15",
+  "bb_date": "2026-10-13",
   "reason": "Ambiguous: 2 of our own offers at different prices (13.59, 15.89) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B0CZXHLR1Q",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 45.69,
-  "old_compared_price": 43.89,
-  "old_featured_price": 45.69,
-  "old_px_date": "2026-10-01",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-01) - stale, not compared"
- },
- {
-  "asin": "B0DCFXBYJG",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 26.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 26.89,
-  "old_px_date": "2026-10-08",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-08) - stale, not compared"
- },
- {
-  "asin": "B0DH4KYFPD",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 18.19,
-  "old_compared_price": 0.0,
-  "old_featured_price": 18.19,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
  },
  {
   "asin": "B0DXQB65RY",
@@ -308,77 +185,6 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-11 (nearest available 2026-08-08) - stale, not compared"
  },
  {
-  "asin": "B0DZCC568W",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is at or below the featured offer",
-  "now": "Our price is above the featured offer",
-  "spine_price": 49.29,
-  "old_compared_price": 49.89,
-  "new_compared_price": 49.89,
-  "featured_price": 49.29,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-10",
-  "bb_date": "2026-10-10",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
- },
- {
-  "asin": "B0F2919THD",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 20.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 20.89,
-  "old_px_date": "2026-08-21",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-08-21) - stale, not compared"
- },
- {
-  "asin": "B0FY2HP9LJ",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 10.89,
-  "old_compared_price": 9.89,
-  "old_featured_price": 9.89,
-  "old_px_date": "2026-10-03",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-03) - stale, not compared"
- },
- {
-  "asin": "B0GZND9ZR6",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 16.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 14.79,
-  "old_px_date": "2026-08-03",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-08-03) - stale, not compared"
- },
- {
-  "asin": "B07CQNNPKW",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is above the featured offer",
-  "now": "Our price is at or below the featured offer",
-  "spine_price": 12.89,
-  "old_compared_price": 12.49,
-  "new_compared_price": 12.49,
-  "featured_price": 12.49,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-13",
-  "bb_date": "2026-10-13",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
- },
- {
   "asin": "B08DR54FYX",
   "account": "DCVoltage",
   "marketplace": "UK",
@@ -392,56 +198,17 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-09 (nearest available 2026-09-18) - stale, not compared"
  },
  {
-  "asin": "B08DR5D56T",
+  "asin": "B08TMKPGZL",
   "account": "DCVoltage",
   "marketplace": "UK",
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
-  "spine_price": 33.99,
-  "old_compared_price": 0.0,
-  "old_featured_price": 32.09,
-  "old_px_date": "2026-10-14",
+  "spine_price": 19.89,
+  "old_compared_price": 16.59,
+  "old_featured_price": 16.59,
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
-  "asin": "B08V5RPGD1",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 22.29,
-  "old_compared_price": 0.0,
-  "old_featured_price": 21.89,
-  "old_px_date": "2026-10-12",
-  "bb_date": "2026-10-12",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
-  "asin": "B08V8XSXKB",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 21.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 20.09,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
-  "asin": "B08VGMKHT7",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 15.49,
-  "old_compared_price": 0.0,
-  "old_featured_price": 15.49,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
+  "reason": "Ambiguous: 2 of our own offers at different prices (14.89, 16.59) - 'our price' is not defined for this ASIN"
  },
  {
   "asin": "B08VGMNGYN",
@@ -452,38 +219,22 @@
   "spine_price": 21.89,
   "old_compared_price": 19.89,
   "old_featured_price": 16.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
-  "reason": "Ambiguous: 2 of our own offers at different prices (10.39, 18.89) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B095PVFF8B",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is above the featured offer",
-  "now": "Our price is at or below the featured offer",
-  "spine_price": 27.89,
-  "old_compared_price": 25.89,
-  "new_compared_price": 25.89,
-  "featured_price": 25.89,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-13",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-13",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
+  "reason": "Ambiguous: 2 of our own offers at different prices (10.94, 19.89) - 'our price' is not defined for this ASIN"
  },
  {
-  "asin": "B09643CJ5N",
+  "asin": "B08VGNL22C",
   "account": "DCVoltage",
   "marketplace": "UK",
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
-  "spine_price": 41.89,
+  "spine_price": 20.89,
   "old_compared_price": 0.0,
-  "old_featured_price": 41.89,
-  "old_px_date": "2026-10-14",
+  "old_featured_price": 15.89,
+  "old_px_date": "2026-08-26",
   "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-08-26) - stale, not compared"
  },
  {
   "asin": "B096L57VV1",
@@ -495,21 +246,8 @@
   "old_compared_price": 0.0,
   "old_featured_price": 9.0,
   "old_px_date": "2026-10-09",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-09) - stale, not compared"
- },
- {
-  "asin": "B09BV3Z3VZ",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 11.99,
-  "old_compared_price": 11.89,
-  "old_featured_price": 11.89,
-  "old_px_date": "2026-10-14",
   "bb_date": "2026-10-13",
-  "reason": "Ambiguous: 2 of our own offers at different prices (9.51, 11.89) - 'our price' is not defined for this ASIN"
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-09) - stale, not compared"
  },
  {
   "asin": "B09CYXKRBR",
@@ -519,36 +257,10 @@
   "was": "Our price is at or below the featured offer",
   "spine_price": 19.89,
   "old_compared_price": 17.81,
-  "old_featured_price": 19.89,
-  "old_px_date": "2026-10-14",
+  "old_featured_price": 19.79,
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-13",
   "reason": "Ambiguous: 2 of our own offers at different prices (17.81, 19.79) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B0C7CLVDHR",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 15.89,
-  "old_compared_price": 14.89,
-  "old_featured_price": 15.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
-  "asin": "B0C9TWTCZ8",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 12.89,
-  "old_compared_price": 12.89,
-  "old_featured_price": 12.89,
-  "old_px_date": "2026-10-12",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-12) - stale, not compared"
  },
  {
   "asin": "B0CBLWLZ4W",
@@ -557,56 +269,11 @@
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
   "spine_price": 17.89,
-  "old_compared_price": 0.0,
+  "old_compared_price": 15.89,
   "old_featured_price": 15.89,
-  "old_px_date": "2026-10-07",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-07) - stale, not compared"
- },
- {
-  "asin": "B0CGRJ1V8L",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is above the featured offer",
-  "now": "Our price is at or below the featured offer",
-  "spine_price": 24.6,
-  "old_compared_price": 25.19,
-  "new_compared_price": 23.19,
-  "featured_price": 24.6,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-13",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-13",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
- },
- {
-  "asin": "B0CJ4R5796",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 23.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 23.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
-  "asin": "B0CTC7XPNX",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is at or below the featured offer",
-  "now": "Our price is above the featured offer",
-  "spine_price": 18.59,
-  "old_compared_price": 18.99,
-  "new_compared_price": 18.99,
-  "featured_price": 18.59,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-13",
-  "bb_date": "2026-10-13",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-15) - stale, not compared"
  },
  {
   "asin": "B0D4Y98Z49",
@@ -622,59 +289,17 @@
   "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
  },
  {
-  "asin": "B0D53QKVBY",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal corrected",
-  "was": "Our price is at or below the featured offer",
-  "now": "Our price is above the featured offer",
-  "spine_price": 15.48,
-  "old_compared_price": 15.89,
-  "new_compared_price": 15.89,
-  "featured_price": 15.48,
-  "old_px_date": "2026-10-14",
-  "new_px_date": "2026-10-12",
-  "bb_date": "2026-10-12",
-  "reason": "Recomputed from the snapshot on the Buy Box reading date, single unambiguous offer, non-zero prices"
- },
- {
   "asin": "B0D5BFMF7Z",
   "account": "DCVoltage",
   "marketplace": "UK",
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
   "spine_price": 28.89,
-  "old_compared_price": 23.21,
+  "old_compared_price": 25.79,
   "old_featured_price": 25.79,
-  "old_px_date": "2026-10-14",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-11",
   "reason": "Ambiguous: 2 of our own offers at different prices (23.21, 25.79) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B0D5LSD942",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 18.99,
-  "old_compared_price": 17.99,
-  "old_featured_price": 17.99,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Ambiguous: 2 of our own offers at different prices (15.89, 17.99) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B0D6VM1XGC",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 41.79,
-  "old_compared_price": 39.69,
-  "old_featured_price": 39.69,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-14) - stale, not compared"
  },
  {
   "asin": "B0G4QXV4B3",
@@ -698,7 +323,7 @@
   "spine_price": 28.89,
   "old_compared_price": 28.39,
   "old_featured_price": 28.39,
-  "old_px_date": "2026-10-14",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-11",
   "reason": "Ambiguous: 2 of our own offers at different prices (25.55, 28.39) - 'our price' is not defined for this ASIN"
  },
@@ -716,19 +341,6 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-08 (nearest available 2026-09-17) - stale, not compared"
  },
  {
-  "asin": "B0GW83X9F4",
-  "account": "DCVoltage",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 10.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 10.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
- },
- {
   "asin": "B0CCYL77YR",
   "account": "LEDSone",
   "marketplace": "UK",
@@ -737,35 +349,9 @@
   "spine_price": 25.19,
   "old_compared_price": 22.89,
   "old_featured_price": 21.89,
-  "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
-  "reason": "Ambiguous: 3 of our own offers at different prices (17.17, 18.31, 22.89) - 'our price' is not defined for this ASIN"
- },
- {
-  "asin": "B094R3M2DC",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 50.89,
-  "old_compared_price": 49.89,
-  "old_featured_price": 49.89,
-  "old_px_date": "2026-10-09",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-09) - stale, not compared"
- },
- {
-  "asin": "B0957XC6K9",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 24.49,
-  "old_compared_price": 0.0,
-  "old_featured_price": 24.49,
-  "old_px_date": "2026-08-02",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-08-02) - stale, not compared"
+  "reason": "Ambiguous: 3 of our own offers at different prices (17.17, 18.31, 22.89) - 'our price' is not defined for this ASIN"
  },
  {
   "asin": "B0B7SLHW8H",
@@ -777,8 +363,8 @@
   "old_compared_price": 0.0,
   "old_featured_price": 15.19,
   "old_px_date": "2026-08-03",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-08-03) - stale, not compared"
+  "bb_date": "2026-10-13",
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-08-03) - stale, not compared"
  },
  {
   "asin": "B0CV5D2N3N",
@@ -790,21 +376,21 @@
   "old_compared_price": 0.0,
   "old_featured_price": 15.89,
   "old_px_date": "2026-07-25",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-07-25) - stale, not compared"
+  "bb_date": "2026-10-13",
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-07-25) - stale, not compared"
  },
  {
-  "asin": "B09JM3PLLH",
+  "asin": "B0B2K8J9W5",
   "account": "LEDSone",
   "marketplace": "UK",
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
-  "spine_price": 10.19,
+  "spine_price": 12.89,
   "old_compared_price": 0.0,
-  "old_featured_price": 10.19,
-  "old_px_date": "2026-10-14",
+  "old_featured_price": 12.89,
+  "old_px_date": "2026-07-25",
   "bb_date": "2026-10-13",
-  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-07-25) - stale, not compared"
  },
  {
   "asin": "B0C2CYBB2B",
@@ -833,17 +419,17 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-09-23) - stale, not compared"
  },
  {
-  "asin": "B0C2VVSJYP",
+  "asin": "B0C3ZT3VR1",
   "account": "LEDSone",
   "marketplace": "UK",
   "action": "signal removed",
   "was": "Our price is at or below the featured offer",
-  "spine_price": 17.89,
+  "spine_price": 15.89,
   "old_compared_price": 14.89,
-  "old_featured_price": 14.89,
+  "old_featured_price": 15.29,
   "old_px_date": "2026-10-14",
-  "bb_date": "2026-10-12",
-  "reason": "Ambiguous: 2 of our own offers at different prices (11.91, 14.89) - 'our price' is not defined for this ASIN"
+  "bb_date": "2026-10-13",
+  "reason": "Source price is 0.00 (your_price=0.00) - unusable, not compared"
  },
  {
   "asin": "B0CBMS78L8",
@@ -855,8 +441,8 @@
   "old_compared_price": 0.0,
   "old_featured_price": 19.89,
   "old_px_date": "2026-09-09",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-09-09) - stale, not compared"
+  "bb_date": "2026-10-13",
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-09-09) - stale, not compared"
  },
  {
   "asin": "B0CCD4KL94",
@@ -872,32 +458,6 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-09-27) - stale, not compared"
  },
  {
-  "asin": "B0CG8MKK56",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 16.09,
-  "old_compared_price": 0.0,
-  "old_featured_price": 16.69,
-  "old_px_date": "2026-10-04",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-04) - stale, not compared"
- },
- {
-  "asin": "B0CGRJ5PM4",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 13.19,
-  "old_compared_price": 0.0,
-  "old_featured_price": 13.19,
-  "old_px_date": "2026-08-28",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-08-28) - stale, not compared"
- },
- {
   "asin": "B0CVQFSV4Z",
   "account": "LEDSone",
   "marketplace": "UK",
@@ -907,34 +467,8 @@
   "old_compared_price": 0.0,
   "old_featured_price": 10.89,
   "old_px_date": "2026-07-21",
-  "bb_date": "2026-10-11",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-11 (nearest available 2026-07-21) - stale, not compared"
- },
- {
-  "asin": "B0D93QM7CS",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 24.62,
-  "old_compared_price": 0.0,
-  "old_featured_price": 23.99,
-  "old_px_date": "2026-10-09",
   "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-09) - stale, not compared"
- },
- {
-  "asin": "B0DBYNGRFW",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 41.19,
-  "old_compared_price": 39.19,
-  "old_featured_price": 39.19,
-  "old_px_date": "2026-10-06",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-06) - stale, not compared"
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-07-21) - stale, not compared"
  },
  {
   "asin": "B0DF2WV971",
@@ -963,58 +497,6 @@
   "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-08-05) - stale, not compared"
  },
  {
-  "asin": "B0F28YFTQ9",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 15.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 15.89,
-  "old_px_date": "2026-10-09",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-09) - stale, not compared"
- },
- {
-  "asin": "B0F28YR5JN",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 16.09,
-  "old_compared_price": 0.0,
-  "old_featured_price": 16.09,
-  "old_px_date": "2026-10-10",
-  "bb_date": "2026-10-13",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-10-10) - stale, not compared"
- },
- {
-  "asin": "B0F291K6SL",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 15.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 15.89,
-  "old_px_date": "2026-10-02",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-02) - stale, not compared"
- },
- {
-  "asin": "B0F291VKCF",
-  "account": "LEDSone",
-  "marketplace": "UK",
-  "action": "signal removed",
-  "was": "Our price is at or below the featured offer",
-  "spine_price": 15.89,
-  "old_compared_price": 0.0,
-  "old_featured_price": 15.89,
-  "old_px_date": "2026-10-08",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-10-08) - stale, not compared"
- },
- {
   "asin": "B0F2F8SKBV",
   "account": "LEDSone",
   "marketplace": "UK",
@@ -1024,8 +506,8 @@
   "old_compared_price": 0.0,
   "old_featured_price": 16.69,
   "old_px_date": "2026-08-12",
-  "bb_date": "2026-10-12",
-  "reason": "No price snapshot on the Buy Box reading date 2026-10-12 (nearest available 2026-08-12) - stale, not compared"
+  "bb_date": "2026-10-13",
+  "reason": "No price snapshot on the Buy Box reading date 2026-10-13 (nearest available 2026-08-12) - stale, not compared"
  },
  {
   "asin": "B0GNZRHMXW",
@@ -1036,7 +518,7 @@
   "spine_price": 11.79,
   "old_compared_price": 8.77,
   "old_featured_price": 11.69,
-  "old_px_date": "2026-10-14",
+  "old_px_date": "2026-10-15",
   "bb_date": "2026-10-10",
   "reason": "Ambiguous: 2 of our own offers at different prices (8.77, 11.69) - 'our price' is not defined for this ASIN"
  }
