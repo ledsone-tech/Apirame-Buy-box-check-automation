@@ -16,15 +16,23 @@ with history and high-priority alerts.
 
 | Area | State |
 |---|---|
+> **2026-10-15 — read `11_DAILY_STATUS/2026-10-15_STATUS.md` first.** Dashboard v005
+> supersedes v003/v004: the bell carries High-Priority Buy Box Loss alerts only
+> (BR-12/BR-13), 96/96 tests. BR-10 was approved (`Scale` / `Fix Now`) and its
+> 1,730-ASIN list staged, so **71 alerts are live**. The daily schedule is registered
+> and running. Publication is still BLOCKED. The table below is the 2026-10-14
+> position; the rows marked ↑ have moved since.
+
 | Data pipeline | **working** — 20,821 records, grain asserted, two runs agreeing |
 | Dashboard v003 | **working** — 86/86 tests, offline, no external assets |
+| ↑ Dashboard v005 | **working** — 96/96 tests, 71 live alerts, `05_OUTPUT/2026-10-15_tharsi_buy_box_monitor_v005.html` |
 | Automation engine | **working** — 69/69 tests, full run clean in ~5 s |
 | Seller identity | **VERIFIED** — `A1BXMEJKH8MYIL` (LEDSone), `A3UNAW6KG6QUOJ` (DCVoltage) |
 | Reason determination | **blocked** — the 8 checks are undefined; all 915 losses `Unknown` |
 | Live ownership | **blocked** — no SP-API; 63% of records unanswerable |
 | PH Dashboard publication | **NOT PUBLISHED** — 0 `BBOX` rows, verified today |
-| Daily schedule | **not registered** — run time unapproved |
-| Alerts | **dry run only** — no priority rule, channel or recipients |
+| ↑ Daily schedule | **registered and running** — `BBOX_Daily_Buy_Box_Check`, 08:00 Asia/Colombo, approved 2026-10-14 |
+| ↑ Alerts | **working** — the v005 dashboard bell is the only approved channel; BR-10 approved, 1,730 priority ASINs staged, **71 alerts**. `alerts.py` (the external-delivery engine) remains dry-run only and unused by design |
 
 ## 3. Files created or modified today
 

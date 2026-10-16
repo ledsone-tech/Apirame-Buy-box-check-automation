@@ -1,0 +1,489 @@
+{
+ "html": "C:\\Users\\LED 222\\Buy_Box_Check_Automation_Tharsi\\05_OUTPUT\\2026-10-15_tharsi_buy_box_monitor_v005.html",
+ "version": "v005",
+ "ran_at": "2026-10-15T12:49:14+05:30",
+ "passed": 96,
+ "failed": 0,
+ "results": [
+  {
+   "test": "4  confirmed YES->NO with all conditions met alerts",
+   "status": "PASS",
+   "detail": "{'rows': 1, 'current_no': 1, 'previous_yes': 1, 'comparable': 1, 'trustworthy': 1, 'high_priority': 1, 'alerts': 1}"
+  },
+  {
+   "test": "4b alert carries every required field",
+   "status": "PASS",
+   "detail": "['account', 'age_days', 'as_at', 'asin', 'colour', 'curr_pct', 'curr_status', 'id', 'label', 'listing_status', 'marketplace', 'prev_date', 'prev_pct', 'prev_status', 'priority', 'reason', 'sku', 'type']"
+  },
+  {
+   "test": "5  normal-priority ASIN does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "6  NO -> NO does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "7  NO -> YES does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "8  missing previous reading does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "9  NOT VERIFIED does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "10 stale ownership evidence does not alert",
+   "status": "PASS",
+   "detail": "{'rows': 1, 'current_no': 1, 'previous_yes': 1, 'comparable': 1, 'trustworthy': 0, 'high_priority': 0, 'alerts': 0}"
+  },
+  {
+   "test": "10b unordered / same-date readings do not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "10c conflicting evidence does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "10d missing account / marketplace does not alert",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "11 duplicate transition -> one stable id",
+   "status": "PASS",
+   "detail": "6dbf91c82e82d0f5"
+  },
+  {
+   "test": "11b a different transition gets a different id",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "3  no approved rule -> no alert from a genuine loss",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "P1 approved rule is recorded in config",
+   "status": "PASS",
+   "detail": "analytics_asinsegmentasin.priority IN ['Scale', 'Fix Now']"
+  },
+  {
+   "test": "P2 the staged list activates the rule",
+   "status": "PASS",
+   "detail": "1730 ASINs where analytics_asinsegmentasin.priority in ['Scale', 'Fix Now'], staged 2026-10-15T12:28:14+05:30"
+  },
+  {
+   "test": "P2a the staged snapshot matches the approved rule",
+   "status": "PASS",
+   "detail": "analytics_asinsegmentasin.priority IN ['Scale', 'Fix Now']"
+  },
+  {
+   "test": "P2b the staged snapshot was verified against the source, and its recorded checksum still matches its own contents",
+   "status": "PASS",
+   "detail": "md5 dba4b2602bb4440458e351dcfb9a0dd6"
+  },
+  {
+   "test": "P3 a correctly staged list activates the rule",
+   "status": "PASS",
+   "detail": "1 ASINs where analytics_asinsegmentasin.priority in ['Scale', 'Fix Now'], staged 2026-10-15T12:00:00+05:30"
+  },
+  {
+   "test": "P4 end to end: staged list -> a real alert is generated",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "P5 a list staged under different values is refused",
+   "status": "PASS",
+   "detail": "Staged priority list does not match the approved rule (values ['Quick Win'] != approved ['Scale', 'Fix Now']) - refusing to use it."
+  },
+  {
+   "test": "P6 an empty staged list does not silently approve everything",
+   "status": "PASS",
+   "detail": "Staged priority list from analytics_asinsegmentasin.priority is empty (staged x) - no ASIN is high-priority."
+  },
+  {
+   "test": "P7 the tests did not create or alter the real staged list",
+   "status": "PASS",
+   "detail": "unchanged"
+  },
+  {
+   "test": "3b the stated blocker is the priority rule",
+   "status": "PASS",
+   "detail": "['ASIN is not high-priority under an approved rule']"
+  },
+  {
+   "test": "3c re-derived from the dataset == the shipped feed",
+   "status": "PASS",
+   "detail": "{'rows': 20821, 'current_no': 943, 'previous_yes': 426, 'comparable': 426, 'trustworthy': 219, 'high_priority': 71, 'alerts': 71}"
+  },
+  {
+   "test": "3d every alert is backed by the approved priority list",
+   "status": "PASS",
+   "detail": "71 alerts, 1730 approved ASINs"
+  },
+  {
+   "test": "1  only the high-priority category is in the feed",
+   "status": "PASS",
+   "detail": "['high_priority_loss']"
+  },
+  {
+   "test": "1b panel is titled High-Priority Buy Box Loss Alerts",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "2  no unrelated notification category remains in the HTML",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "2b category filter chips are gone",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "3e the panel note matches the real state",
+   "status": "PASS",
+   "detail": "note='' approved=True"
+  },
+  {
+   "test": "3f an alert exists only under an approved, verified rule",
+   "status": "PASS",
+   "detail": "71 alerts from 1730 approved ASINs"
+  },
+  {
+   "test": "15 the no-alert state wording is present for the empty case",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "17 offline: no external asset reference",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20a no credential or internal host in the output",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20b no synthetic record in the shipped feed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "16 evidence is stated as historical, not live",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: total ASIN count",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: YES / NO / NOT VERIFIED counts",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: ASIN / SKU search",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: marketplace filter",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: account filter",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: category filter",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: status filter",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: reason investigation",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: daily history",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: export to Excel",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: source freshness banner",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18 preserved: run check",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18b removed categories still derived to the diagnostics file",
+   "status": "PASS",
+   "detail": "{'possible_loss': 65, 'historical_signal': 108, 'recovery': 276, 'ongoing_no': 344, 'check_error': 0, 'last_run_id': '20261015T083210-5b0065'}"
+  },
+  {
+   "test": "18c publication outcome kept out of the bell, in diagnostics",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18d diagnostics are not embedded in the dashboard",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "17b offline standalone file loads with no JS error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "12 bell badge is the true unread count",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "12a panel opens with one card per alert (first page)",
+   "status": "PASS",
+   "detail": "40 cards"
+  },
+  {
+   "test": "2c no filter chips rendered",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "12b Mark all as read is enabled while something is unread",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "12c panel closes on Escape",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "15a badge hidden and zero when there are no alerts",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "15b empty state shows the required wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "15c the zero-state note is shown, neutral",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "15d Mark all as read is disabled with nothing unread",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18e summary cards still populate",
+   "status": "PASS",
+   "detail": "20,821"
+  },
+  {
+   "test": "18f results table still renders 50 rows",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18g search filter still works",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18h row drawer still opens",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18i reason investigation still renders",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18j daily history still renders",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "18k source freshness information still shown",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "12d bell count equals the number of alerts",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "4c card shows ASIN, SKU, account, marketplace, YES->NO, reason, date",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "1c every card is a high-priority loss card",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "1d every card carries Priority: High",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "13 Mark as read decrements the count without navigating",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "13b read state survives a reload (this browser)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "13c Mark all as read clears the badge",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "14 click opens the ASIN detail for that row",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "14b the clicked alert is now read",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "16a bell visible at phone width",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "16b panel is full width on mobile",
+   "status": "PASS",
+   "detail": "390px"
+  },
+  {
+   "test": "16c no horizontal page overflow",
+   "status": "PASS",
+   "detail": "390"
+  },
+  {
+   "test": "screenshot v005_01_header_bell.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v005_02_panel_alerts.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v005_03_panel_no_alerts.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "screenshot v005_04_mobile_panel.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "19 pipeline builds v005",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "19b notification build is a step in the daily chain",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "19c the built dashboard passes the pipeline validator",
+   "status": "PASS",
+   "detail": "{'bytes': 3152399, 'md5': '4115861c16c1fcbf599bc4729c350918', 'records': 20821}"
+  },
+  {
+   "test": "19d validator fails a build that loses the bell",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "19e validator fails a build that brings a category back",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "19f publisher resolves the current dashboard version",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20c alert delivery stays off (no email / Discord / external send)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20d alerts exist only with an approved and staged ASIN list",
+   "status": "PASS",
+   "detail": "71 alerts, 1730 approved ASINs"
+  },
+  {
+   "test": "20g tests did not change any approval gate",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20e preserved dashboards untouched",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "20f the synthetic fixture lives outside 05_OUTPUT",
+   "status": "PASS",
+   "detail": "C:\\Users\\LED222~1\\AppData\\Local\\Temp\\bbox_v005_fixture"
+  }
+ ]
+}

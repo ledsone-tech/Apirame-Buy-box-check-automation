@@ -24,6 +24,77 @@ import config
 from history import History
 
 
+def priority_rule() -> tuple[bool, str, set]:
+    """Approved high-priority ASIN set. Returns (approved, explanation, asins).
+
+    This is the project's ONLY definition of "high-priority". The dashboard
+    notification builder (03_SCRIPTS/build_notifications.py) calls this same function,
+    so an approved rule configured here reaches the dashboard without any further
+    code change, and an unapproved rule cannot be labelled high-priority anywhere.
+
+    Three states, and only the first produces alerts:
+
+      approved + a list   -> (True, provenance, asins)
+      approved, no list   -> (False, "approved but not staged", set())   <- data gap
+      not approved        -> (False, "no approved rule", set())          <- decision gap
+
+    The two zero states are told apart deliberately: one needs a staging run, the
+    other needs a business decision, and a dashboard that confuses them is lying
+    about which.
+    """
+    rule = config.load_overrides().get('priority_rule') or {}
+    if not config.gate('priority_rule_approved'):
+        return False, ('No approved high-priority rule. Candidate source: '
+                       f'{config.PRIORITY_SOURCE_CANDIDATE} '
+                       f'(proposed values {config.PRIORITY_VALUES_CANDIDATE}) '
+                       '- NOT approved, so no ASIN is treated as high-priority.'), set()
+
+    # an explicit operator list always wins - it needs no external source
+    over = config.load_overrides().get('priority_asins')
+    if over:
+        return True, ('operator-supplied approved ASIN list (%d ASINs, '
+                      'automation/config.local.json)' % len(set(over))), set(over)
+
+    src = rule.get('source') or config.PRIORITY_SOURCE_CANDIDATE
+    vals = rule.get('values') or []
+    staged = _staged_priority()
+    if staged is None:
+        return False, (f'Rule approved ({src} in {vals or "unspecified values"}) but the '
+                       'ASIN list has NOT been staged yet, so no ASIN can be treated as '
+                       'high-priority. Stage it with 03_SCRIPTS/stage_priority_asins.py '
+                       '- ph_dashboard is reachable only through the read-only MCP '
+                       'route.'), set()
+
+    bad = _staging_mismatch(staged, src, vals)
+    if bad:
+        return False, ('Staged priority list does not match the approved rule (%s) - '
+                       'refusing to use it.' % bad), set()
+    asins = set(staged.get('asins') or [])
+    if not asins:
+        return False, (f'Staged priority list from {src} is empty '
+                       f'(staged {staged.get("staged_at")}) - no ASIN is high-priority.'), set()
+    return True, ('%d ASINs where %s in %s, staged %s'
+                  % (len(asins), src, vals, staged.get('staged_at'))), asins
+
+
+def _staged_priority() -> dict | None:
+    if not config.PRIORITY_FILE.exists():
+        return None
+    try:
+        return json.loads(config.PRIORITY_FILE.read_text(encoding='utf-8'))
+    except Exception:
+        return None
+
+
+def _staging_mismatch(staged: dict, src: str, vals: list) -> str:
+    """The staged file must describe the rule that was actually approved."""
+    if staged.get('source') != src:
+        return f'source {staged.get("source")!r} != approved {src!r}'
+    if vals and sorted(staged.get('values') or []) != sorted(vals):
+        return f'values {staged.get("values")!r} != approved {vals!r}'
+    return ''
+
+
 class AlertEngine:
     def __init__(self, hist: History | None = None, log=print):
         self.h = hist or History()
@@ -32,15 +103,7 @@ class AlertEngine:
     # --- priority -----------------------------------------------------------
     def priority_rule(self) -> tuple[bool, str, set]:
         """Approved high-priority ASIN set. Returns (approved, explanation, asins)."""
-        if not config.gate('priority_rule_approved'):
-            return False, ('No approved high-priority rule. Candidate source: '
-                           f'{config.PRIORITY_SOURCE_CANDIDATE} '
-                           f'(proposed values {config.PRIORITY_VALUES_CANDIDATE}) '
-                           '- NOT approved, so no ASIN is treated as high-priority.'), set()
-        over = config.load_overrides().get('priority_asins')
-        if over:
-            return True, 'operator-supplied approved ASIN list', set(over)
-        return False, 'priority_rule_approved is set but no approved ASIN list is configured', set()
+        return priority_rule()
 
     # --- trigger ------------------------------------------------------------
     def evaluate(self, run_id: str) -> dict:

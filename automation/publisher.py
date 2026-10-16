@@ -135,10 +135,12 @@ def build_payload(run_id: str, html_path=None) -> dict:
             if dated.exists():
                 html_path = dated
             else:
-                prior = sorted(config.OUTPUT.glob('*_tharsi_buy_box_monitor_v004.html'))
+                # same version as output_path(), derived from it rather than repeated
+                ver = dated.name.rsplit('_', 1)[-1].split('.')[0]
+                prior = sorted(config.OUTPUT.glob(f'*_tharsi_buy_box_monitor_{ver}.html'))
                 if not prior:
                     raise PublishRefused(
-                        'no v004 dashboard exists to publish - run the rebuild first')
+                        f'no {ver} dashboard exists to publish - run the rebuild first')
                 html_path = prior[-1]
         html_path = pathlib.Path(html_path)
         if not html_path.exists():

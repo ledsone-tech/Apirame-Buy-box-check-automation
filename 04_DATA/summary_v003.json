@@ -1,18 +1,36 @@
 {
  "total": 20821,
- "yes": 6777,
- "no": 943,
- "not_verified": 13101,
+ "yes": 7343,
+ "no": 726,
+ "not_verified": 12752,
  "official_reason_unknown": 20821,
- "px_available": 430,
- "max_stale_days": 7,
+ "px_available": 439,
+ "max_stale_days": 9,
  "latest_checked": "2026-10-13",
- "source_max_date": "2026-10-12",
- "source_latest_complete_date": "2026-10-11",
+ "source_max_date": "2026-10-14",
+ "source_latest_complete_date": "2026-10-13",
+ "incomplete_dates_skipped": [
+  "2026-10-14"
+ ],
+ "completeness_threshold_rows": 2988,
+ "feed_alert": true,
+ "feed_alert_reasons": [
+  "latest COMPLETE source date is 2026-10-13 - 3 days behind 2026-10-16, expected at most 2",
+  "no rows at all for 2026-10-15 - the D+1 pass for yesterday did not run"
+ ],
+ "feed_age_hours": 22.2,
+ "feed_lag_days": 3,
+ "expected_lag_days": 2,
+ "latest_complete_report_date": "2026-10-13",
+ "source_last_write_colombo": "2026-10-15T12:03:31",
+ "source_last_write_utc": "2026-10-15T06:33:31",
+ "extract_ran_at": "2026-10-16T10:15:37+05:30",
+ "execution_timezone": "Asia/Colombo",
+ "build_date": "2026-10-16",
  "token_status": "VERIFIED",
  "our_tokens": {
   "A1BXMEJKH8MYIL": "LEDSone",
   "A3UNAW6KG6QUOJ": "DCVoltage"
  },
- "built_at": "2026-10-15T09:14:28+05:30"
+ "built_at": "2026-10-16T10:15:49+05:30"
 }

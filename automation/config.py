@@ -79,11 +79,19 @@ UPSTREAM_DEPENDENCY = {'task': 'overall_asin_daily', 'cron': '35 7 * * *',
 ALERT_DRY_RUN_DEFAULT = True
 ALERT_CHANNEL = None        # 'email' | 'discord' | 'internal' - unset until approved
 ALERT_RECIPIENTS: list[str] = []
-# Candidate high-priority source, NOT approved:
+# High-priority source:
 #   ph_dashboard.analytics_asinsegmentasin.priority
 #   observed values: Scale, Fix Now, Quick Win, Growth Play, Maintain Selectively, Kill / Review
+# The subset that counts as high-priority is a BUSINESS decision and lives in
+# config.local.json ("priority_rule"), not here - these remain the candidate defaults
+# used to describe the rule when nothing is approved.
 PRIORITY_SOURCE_CANDIDATE = 'analytics_asinsegmentasin.priority'
 PRIORITY_VALUES_CANDIDATE = ['Scale', 'Fix Now']   # proposal only
+
+# ph_dashboard has no DSN on this machine, so the approved ASIN set is STAGED to this
+# file through the read-only MCP route (same pattern as ph_spine.json) and the
+# automation reads the staged snapshot. See 03_SCRIPTS/stage_priority_asins.py.
+PRIORITY_FILE = DATA / 'priority_asins.json'
 
 LOCAL_CONFIG = AUTO / 'config.local.json'
 
